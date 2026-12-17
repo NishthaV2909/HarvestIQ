@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# HarvestIQ - Confidential client data
+data/raw/
+data/clean/
+data/processed/
+
+# Project logs
+logs/
+*.log
+
+# Environment variables
+.env.*
+!.env.example
