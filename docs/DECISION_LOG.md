@@ -4,11 +4,11 @@ Project: HarvestIQ Phase 1 — Data Foundation and Market Analytics
 Release: 1.0 | Team: 14 | Organisation: LogicVeda Technologies
 Client: Tapi Valley Banana Growers Cooperative Society Ltd.
 Prepared by: Hasibur Rahman | Role: Single Point of Contact
-Date: 18 December 2026 | Version: 1.0 Draft | Approval: Pending review
+Date: 18 December 2026 | Version: 1.1 Draft | Approval: Pending client approval (withheld at review)
 
 ## Source authority and status legend
 
-The user-supplied Week 1 brief and paraphrased client clarifications are evidence for this draft; the original BRD and registers are unavailable. [CLIENT_QUESTIONS.md](CLIENT_QUESTIONS.md) is preserved as existing team evidence. Conflicts remain open, rather than being silently superseded. Client response date is 17 December 2026; all team proposals below are dated 18 December 2026. No private correspondence is reproduced.
+The user-supplied Week 1 brief and paraphrased client clarifications are evidence for this draft; the original BRD and registers are unavailable. [CLIENT_QUESTIONS.md](CLIENT_QUESTIONS.md) is preserved as existing team evidence. Conflicts remain open, rather than being silently superseded. Earlier client response date is 17 December 2026. The five mandatory corrections supplied by the user are dated 18 December 2026, 1:28 AM and take precedence for those topics; overall design approval was withheld. All team proposals are dated 18 December 2026. No private correspondence is reproduced.
 
 - **Client confirmed:** recorded client instruction; does not imply approval of this design.
 - **Client-directed assumption:** client requested assumption status.
@@ -36,9 +36,13 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 | DL-014 | Farmer identity protection | Project requirement |
 | DL-015 | Ambiguous market varieties | Team-proposed assumption |
 | DL-016 | Profitability terminology | Team-proposed assumption |
-| DL-017 | Register-specific rejection encoding | Pending clarification |
+| DL-017 | Unitless rejection encoding | Client confirmed |
 | DL-018 | Export benchmark statistic | Client confirmed |
 | DL-019 | Design review gate | Project requirement |
+| DL-020 | Variety cleaning | Client confirmed |
+| DL-021 | Complete reconciliation and assumption register | Client confirmed |
+| DL-022 | Direct export variance formula | Team-proposed assumption |
+| DL-023 | Provisional architecture and mappings | Team-proposed assumption |
 
 ## Detailed decisions
 
@@ -118,7 +122,7 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 
 - **Status:** Client confirmed.
 - **Context:** Market comparisons require a consistent reference.
-- **Treatment:** Use valid same-day Raver APMC prices for comparable banana variety.
+- **Treatment:** Procurement: use valid same-day Raver APMC prices for comparable banana variety. Export uses DL-018 exclusively.
 - **Rationale:** Preserve client benchmark preference.
 - **Source:** 17 December clarification 4; CLIENT_QUESTIONS Q4.
 - **Dates:** client evidence 17 December 2026 where applicable; draft treatment recorded/proposed 18 December 2026.
@@ -126,11 +130,11 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 - **Acceptance:** verify the linked rule and planned test in BUSINESS_RULES before operational use; unresolved dependencies prevent final approval.
 - **Outstanding dependency:** Verify market and variety mapping.
 
-### DL-008 — Same-day fallback
+### DL-008 — Same-day procurement fallback
 
 - **Status:** Client confirmed.
 - **Context:** Raver can have missing observations.
-- **Treatment:** Use valid same-day Jalgaon only when Raver is invalid or absent; retain source and fallback flag.
+- **Treatment:** Procurement only: Reference market: Raver for purchases, Jalgaon only on a day when Raver has no data. If Raver has data but is invalid or incomparable, comparison remains unavailable; no fallback is authorised. Retain source and fallback flag. Never average markets or choose the more favourable price.
 - **Rationale:** Avoid concealed temporal substitution.
 - **Source:** 17 December clarification 4; CLIENT_QUESTIONS Q4.
 - **Dates:** client evidence 17 December 2026 where applicable; draft treatment recorded/proposed 18 December 2026.
@@ -141,8 +145,8 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 ### DL-009 — Both benchmarks missing
 
 - **Status:** Team-proposed assumption.
-- **Context:** Neither market may have a valid comparable price.
-- **Treatment:** Leave comparison unavailable and disclose missing-date coverage.
+- **Context:** Neither procurement market may have a valid comparable price.
+- **Treatment:** Leave procurement comparison unavailable and disclose missing-date coverage. Export requires Raver maximum under DL-018.
 - **Rationale:** A stale price would distort daily comparisons.
 - **Source:** 17 December clarification 4.
 - **Dates:** client evidence 17 December 2026 where applicable; draft treatment recorded/proposed 18 December 2026.
@@ -220,7 +224,7 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 - **Dates:** client evidence 17 December 2026 where applicable; draft treatment recorded/proposed 18 December 2026.
 - **Implementation impact:** apply through the corresponding [business rules](BUSINESS_RULES.md); retain provenance and affected coverage.
 - **Acceptance:** verify the linked rule and planned test in BUSINESS_RULES before operational use; unresolved dependencies prevent final approval.
-- **Outstanding dependency:** Validate Jain G-9 to G-9 mapping and cross-market equivalence.
+- **Outstanding dependency:** Apply confirmed cleaning in DL-020; validate cross-market equivalence separately.
 
 ### DL-016 — Profitability terminology
 
@@ -234,29 +238,29 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 - **Acceptance:** verify the linked rule and planned test in BUSINESS_RULES before operational use; unresolved dependencies prevent final approval.
 - **Outstanding dependency:** Confirm expense completeness and decision criteria.
 
-### DL-017 — Register-specific rejection encoding
-
-- **Status:** Pending clarification.
-- **Context:** CLIENT_QUESTIONS Q6/D04 says REJECT_KG <=20 is percent and >20 is kg. Registers are absent.
-- **Treatment:** Preserve this recorded rule as evidence; verify field semantics and percentage denominator before implementation, especially boundary 20.
-- **Rationale:** A misleading field name must not cause silent conversion.
-- **Source:** CLIENT_QUESTIONS Q6/D04.
-- **Dates:** client evidence 17 December 2026 where applicable; draft treatment recorded/proposed 18 December 2026.
-- **Implementation impact:** apply through the corresponding [business rules](BUSINESS_RULES.md); retain provenance and affected coverage.
-- **Acceptance:** verify the linked rule and planned test in BUSINESS_RULES before operational use; unresolved dependencies prevent final approval.
-- **Outstanding dependency:** Inspect correct Tapi Valley BRD and register examples.
-
-### DL-018 — Export benchmark statistic
+### DL-017 — Unitless rejection encoding
 
 - **Status:** Client confirmed.
-- **Context:** CLIENT_QUESTIONS Q5 specifies the maximum price.
-- **Treatment:** Compare export selling rate with same-day Raver maximum, or Jalgaon maximum under DL-008. Procurement benchmark statistic remains proposed modal pending approval.
-- **Rationale:** Keep sale and procurement comparisons distinct.
-- **Source:** CLIENT_QUESTIONS Q5/D06.
-- **Dates:** client evidence 17 December 2026 where applicable; draft treatment recorded/proposed 18 December 2026.
-- **Implementation impact:** apply through the corresponding [business rules](BUSINESS_RULES.md); retain provenance and affected coverage.
-- **Acceptance:** verify the linked rule and planned test in BUSINESS_RULES before operational use; unresolved dependencies prevent final approval.
-- **Outstanding dependency:** Approve procurement statistic and fallback comparability.
+- **Context and source:** Client design revision supplied by user, 18 December 2026, 1:28 AM; overall approval withheld.
+- **Treatment:** Rejection without a unit: up to 20 is per cent, above 20 is kg. Explicit valid units take precedence.
+- **Rationale:** Resolve unitless values without price or field-name inference.
+- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Implementation impact:** BR-020; retain original value and interpreted unit. Percentage denominator still requires verification.
+- **Acceptance:** T-019 and T-020: boundary examples, explicit units and invalid records.
+- **Outstanding dependency:** Verify source mappings and processed-quantity denominator; encoding itself is confirmed.
+
+
+### DL-018 — Export benchmark — Raver maximum only
+
+- **Status:** Client confirmed.
+- **Context and source:** Client design revision supplied by user, 18 December 2026, 1:28 AM; overall approval withheld.
+- **Treatment:** Export sale is compared with the Raver maximum only. It must not be compared with the local market before rejection. If valid same-day comparable Raver maximum is absent, comparison is unavailable. No Jalgaon fallback or expense/recovery adjustment.
+- **Rationale:** Direct sale-price benchmarking must remain separate from route profitability.
+- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Implementation impact:** BR-022; separate export path from procurement fallback.
+- **Acceptance:** T-022 and T-023.
+- **Outstanding dependency:** Verify original BRD and formula under DL-022.
+
 
 ### DL-019 — Design review gate
 
@@ -270,6 +274,39 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 - **Acceptance:** verify the linked rule and planned test in BUSINESS_RULES before operational use; unresolved dependencies prevent final approval.
 - **Outstanding dependency:** Named reviewer, approval record and correct client templates.
 
+### DL-020 — Variety cleaning
+
+- **Status:** Client confirmed.
+- **Context and source:** Client design revision supplied by user, 18 December 2026, 1:28 AM; overall approval withheld.
+- **Treatment:** Jain G-9 is treated as G-9 in the cleaning steps. Preserve original source value; store standardised variety separately.
+- **Rationale:** Retain traceability while normalising known synonym.
+- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Implementation impact:** BR-021; cleaning correction audit.
+- **Acceptance:** T-021.
+- **Outstanding dependency:** Verify register field mapping; do not overwrite source files.
+
+### DL-021 — Complete reconciliation and assumption register
+
+- **Status:** Client confirmed.
+- **Context and source:** Client design revision supplied by user, 18 December 2026, 1:28 AM; overall approval withheld.
+- **Treatment:** Every row of our files is accounted for in the design, and each assumption is listed in the decision log. Raw rows = loaded unchanged + loaded with corrections + quarantined rows; reconciliation difference = 0. Exactly one final outcome per source row. Every assumption receives a unique DL ID.
+- **Rationale:** Prevent dropped or double-counted rows and undocumented assumptions.
+- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Implementation impact:** BR-015; block acceptance if row difference is non-zero or an assumption is unregistered.
+- **Acceptance:** T-010, T-024 and T-025.
+- **Outstanding dependency:** Verify source-row ingestion boundary and register inventory.
+
+### DL-022 — Direct export variance formula
+
+- **Status:** Team-proposed assumption.
+- **Context and source:** Client design revision supplied by user, 18 December 2026, 1:28 AM; overall approval withheld.
+- **Treatment:** Export price variance = Export sale price per kg − Raver maximum price per kg. Mathematical interpretation pending verification against the original BRD.
+- **Rationale:** Express the confirmed Raver-only instruction as a direct comparable price difference.
+- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Implementation impact:** BR-022; same-day comparable prices in INR/kg; no cost, rejection, recovery, Local B or Jalgaon inputs.
+- **Acceptance:** T-022 expects INR 5/kg from 35 −30; T-023 expects unavailable without Raver.
+- **Outstanding dependency:** Original BRD verification; the formula is proposed, not separately client-approved.
+
 ## Outstanding questions
 
 1. Resolve DL-001 against the correct Tapi Valley BRD; do not import another client's wheat or paddy rules.
@@ -280,10 +317,24 @@ The user-supplied Week 1 brief and paraphrased client clarifications are evidenc
 
 ## Assumption review procedure
 
+Every assumption, including provisional design choices, must have a unique decision-log ID. The assumption index is DL-002, DL-003 (conversions), DL-004 (packhouse), DL-006 (missing recovery), DL-009 (missing procurement benchmark), DL-011 (quarantine), DL-015 (variety comparability), DL-016 (margin terminology), DL-022 (export formula) and DL-023 (provisional architecture). Pending rate clarification DL-001 and the denominator dependency in DL-017 do not authorise guessed values.
+
 Hasibur coordinates clarification with the team and client; this document does not authorise contacting them automatically. Record evidence date, reviewer, outcome and affected IDs. Update proposals only after review, retaining prior rationale in change history. Revalidate affected calculations and first-slice acceptance before scaling beyond the design gate (DL-019).
+
+### DL-023 — Provisional architecture and mappings
+
+- **Status:** Team-proposed assumption.
+- **Context and source:** Client design revision supplied by user, 18 December 2026, 1:28 AM; overall approval withheld.
+- **Treatment:** The proposed modules, table grains, allocations, same-day variety matching, procurement modal statistic, rounding convention, reporting layouts, tooling and deployment choices are design proposals pending team/client review.
+- **Rationale:** Document design assumptions without implying verified source schemas or assigned implementation ownership.
+- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Implementation impact:** DESIGN_DOCUMENT sections 11–29 and BUSINESS_RULES conventions; retain private raw values and verify keys before joins.
+- **Acceptance:** Team review of AC-001–AC-009 and T-025; no proposal becomes an approved source fact without evidence.
+- **Outstanding dependency:** Correct BRD, registers, report formats, compatible environment and hosting decision.
 
 ## Change history
 
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | 1.0 Draft | 18 December 2026 | Populated previously empty document with user authorisation; recorded evidence and conflicts | Pending team, mentor and client review |
+| 1.1 Draft | 18 December 2026 | Applied client review at 1:28 AM; previous DL-018 Jalgaon export fallback is superseded and prohibited; rejection encoding confirmed | Pending client approval; approval withheld |
