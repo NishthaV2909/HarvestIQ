@@ -4,7 +4,7 @@ Project: HarvestIQ Phase 1 — Data Foundation and Market Analytics
 Release: 1.0 | Team: 14 | Organisation: LogicVeda Technologies
 Client: Tapi Valley Banana Growers Cooperative Society Ltd.
 Prepared by: Hasibur Rahman | Role: Single Point of Contact
-Date: 18 December 2026 | Version: 1.1 Draft | Approval: Pending client approval (withheld at review)
+Date: 18 December 2026 | Version: 1.2 Draft | Approval: Pending client approval (withheld at review)
 
 ## Source authority and status legend
 
@@ -338,3 +338,12 @@ Hasibur coordinates clarification with the team and client; this document does n
 |---|---|---|---|
 | 1.0 Draft | 18 December 2026 | Populated previously empty document with user authorisation; recorded evidence and conflicts | Pending team, mentor and client review |
 | 1.1 Draft | 18 December 2026 | Applied client review at 1:28 AM; previous DL-018 Jalgaon export fallback is superseded and prohibited; rejection encoding confirmed | Pending client approval; approval withheld |
+| 1.2 Draft | 18 December 2026 | Preserved recovered local content; documented superseded interpretations and publication diagnosis | Pending client approval |
+
+## Superseded interpretations
+
+The earlier DL-018 permission to use Jalgaon for export comparisons is superseded by the 18 December 2026, 1:28 AM client correction. It is prohibited in the active rules. Export benchmarking is solely the direct Raver-maximum price comparison; rejection recovery and recorded-cost profitability are separate analyses. Earlier uncertainty about unitless rejection encoding is resolved by DL-017; the percentage-to-kg denominator still requires verification. Historical versions remain in Git for audit purposes.
+
+## Publication recovery history
+
+Revision 1.2 preserves the populated local documentation from commits 64e393b and b9f1a38. Inspection found the original 0cf0f98 document blobs empty, while the completed text existed only in subsequent local commits. This establishes an unpublished-content problem rather than missing local work. Publication and remote content checks must be reported from actual results; no design approval follows from publication.

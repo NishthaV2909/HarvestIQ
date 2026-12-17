@@ -6,7 +6,7 @@ Project: HarvestIQ — Data Foundation and Market Analytics | Release 1.0
 Organisation: LogicVeda Technologies | Team 14
 Client: Tapi Valley Banana Growers Cooperative Society Ltd.
 Prepared by: Hasibur Rahman, Single Point of Contact
-Date: 18 December 2026 | Version: 1.1 Draft | Approval: Pending client approval (withheld at review)
+Date: 18 December 2026 | Version: 1.2 Draft | Approval: Pending client approval (withheld at review)
 
 ## Client Review — Five Mandatory Business Rules
 
@@ -20,7 +20,7 @@ Date: 18 December 2026 | Version: 1.1 Draft | Approval: Pending client approval 
 
 5. Every row of our files is accounted for in the design, and each assumption is listed in the decision log.
 
-Client feedback: 18 December 2026, 1:28 AM. Approval withheld; revision 1.1 remains pending client approval.
+Client feedback: 18 December 2026, 1:28 AM. Approval withheld; revision 1.2 remains pending client approval.
 
 | Instruction | Detailed design | Business rules | Decisions | Planned tests |
 |---|---|---|---|---|
@@ -150,6 +150,19 @@ Apply documented transformations through code in a later phase. Standardise veri
 
 Validate every relevant column on each run: presence, type, domain, requiredness, unit, ranges and cross-field consistency. Build the schema only after inspecting the actual registers. Validate processing balance, positive market prices, market-price ordering, reference integrity and duplicate candidates. Distinguish optional nulls from missing critical inputs; flag the former and quarantine unresolved critical records. Validation reports include rule ID, private provenance, severity and outcome.
 
+### Validation matrix — planned checks on every run
+
+| Validation area | Required checks | Failure treatment | Canonical rules / tests |
+|---|---|---|---|
+| Source completeness | Twelve-register manifest, immutable checksums, exactly one outcome per source row | Missing registers reported; non-zero reconciliation blocks acceptance | BR-015; T-010, T-024 |
+| Units and quantities | Explicit unit precedence, carton weight, rejection boundary, non-negative quantities and mass balance | Unresolved critical records quarantined; retain original values | BR-001, BR-002, BR-005, BR-020; T-001–004, T-008, T-019, T-020 |
+| Variety and market data | Preserve source variety; standardise Jain G-9; verify ordering, uniqueness, dates and comparable varieties | Flag invalid observations; unavailable benchmark when no authorised comparable price | BR-012, BR-018, BR-021, BR-022; T-005, T-015, T-021–023 |
+| Financial measures | Actual recovery counted once, documented costs, weighted measures, no multiplied joins | Unmatched measures unavailable with coverage; reconciliation failure blocks acceptance | BR-003–BR-013, BR-019; T-006, T-013, T-014, T-017, T-018 |
+| Payments | Verified due dates, settlement status and allocation | Missing terms unavailable; no invented dates | BR-014; T-016 |
+| Audit and privacy | Complete row outcomes, repeatability, assumption IDs and no personal information in public outputs | Block affected release until resolved | BR-015–BR-017, BR-019; T-009–013, T-025 |
+
+This matrix specifies future checks, not completed pipeline validation.
+
 ## 17. Quarantine and reconciliation
 
 ```mermaid
@@ -166,6 +179,8 @@ flowchart TD
 ```
 
 Raw rows = Loaded unchanged + Loaded with corrections + Quarantined rows. Reconciliation difference = raw rows − the sum of these outcomes = 0. Each source row receives exactly one final outcome under BR-015. Every assumption has a unique decision-log ID (DL-021). Quarantine retains source reference, reason and resolution history privately. Publish aggregate exclusions, known affected quantities and unknown-value counts. Duplicate/test exclusion is not deletion. Reconcile quantities and values separately from row counts; balanced counts alone do not prove correct economics.
+
+For each of the twelve supplied monthly registers, produce a reconciliation summary by file and sheet with raw, unchanged, corrected and quarantined row counts. Each file/sheet difference and the combined twelve-month difference must be zero. List missing registers separately; an absent month is not a zero-transaction month. Do not invent month names, source counts or completed reconciliation results before delivery. Repeat these controls on every run and retain the manifest/rule version.
 
 ## 18. Public market data integration
 
@@ -222,6 +237,16 @@ flowchart LR
 | Farmer codes, dates, grades, channels | One validated code/date/member | Unique keys and explicit unknown members; private farmer mapping |
 
 Pre-aggregate child tables to target grain or use verified quantity/value allocation bridges before joining. Reconcile totals before/after every analytical join (BR-019). Do not force missing procurement-to-sale links or fabricate relationships.
+
+### Proposed table construction sequence
+
+1. Profile securely supplied registers and approve source-to-logical-field mappings, unit semantics and keys before constructing analytical tables.
+2. Create immutable staging records with file/sheet/row provenance; assign exclusive validation outcomes and keep correction history privately.
+3. Write validated typed Parquet tables, then construct the proposed DuckDB dimensions and facts using documented SQL. Source business keys remain provisional until verified.
+4. Resolve and validate purchase-to-batch, batch-to-sale and payment allocations at their stated grains before creating joined metric views. Aggregate child records first; verify pre/post-join control totals.
+5. Load independently validated market observations, apply procurement and export selection separately, and retain missing-comparison reasons. Publish reviewed views only after row, quantity and amount reconciliation.
+
+This is the proposed construction methodology under DL-023, not an implemented database.
 
 ## 21. Business metrics
 
@@ -353,3 +378,4 @@ Team and mentor review should precede submission to Prashant Mahajan. Request ap
 | Revision | Date | Change | Approval |
 |---|---|---|---|
 | 1.1 Draft | 18 December 2026 | Applied all five mandatory client instructions with traceability; isolated procurement fallback from direct export benchmarking | Pending client approval; withheld at 1:28 AM review |
+| 1.2 Draft | 18 December 2026 | Prepared recovered local documentation for publication; added validation matrix, twelve-month controls and table construction sequence | Pending client approval |

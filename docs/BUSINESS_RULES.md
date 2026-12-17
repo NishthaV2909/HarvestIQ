@@ -1,7 +1,7 @@
 # HarvestIQ Phase 1 — Business Rules
 
 Release 1.0 | Team 14 | Hasibur Rahman, Single Point of Contact
-18 December 2026 | Version 1.1 Draft | Approval pending client approval (withheld at review)
+18 December 2026 | Version 1.2 Draft | Approval pending client approval (withheld at review)
 
 ## Purpose, terminology and scope
 
@@ -109,3 +109,4 @@ The correct registers, BRD, expense evidence and report templates are not presen
 | Revision | Date | Change | Approval |
 |---|---|---|---|
 | 1.1 Draft | 18 December 2026 | Applied five mandatory client instructions; separated export benchmark from procurement fallback and profitability | Pending client approval; withheld at 1:28 AM review |
+| 1.2 Draft | 18 December 2026 | Preserved complete recovered rule specification for publication; no business formula changes | Pending client approval |
