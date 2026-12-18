@@ -6,11 +6,11 @@ Project: HarvestIQ — Data Foundation and Market Analytics | Release 1.0
 Organisation: LogicVeda Technologies | Team 14
 Client: Tapi Valley Banana Growers Cooperative Society Ltd.
 Prepared by: Hasibur Rahman, Single Point of Contact
-Date: 18 December 2026 | Version: 1.3 Draft | Approval: Pending client approval (withheld at review)
+Date: 18 December 2026 | Version: 1.4 Draft | Approval: Pending client approval (withheld at review)
 
 ## Client Review — Five Mandatory Business Rules
 
-1. Export sale is compared with the Raver maximum only. It must not be compared with the local market before rejection.
+1. Export sale is compared with the Raver maximum price only, before any rejection step. Export sale must not be compared with the local market at any stage.
 
 2. Reference market: Raver for purchases, Jalgaon only on a day when Raver has no data.
 
@@ -20,11 +20,11 @@ Date: 18 December 2026 | Version: 1.3 Draft | Approval: Pending client approval 
 
 5. Every row of our files is accounted for in the design, and each assumption is listed in the decision log.
 
-Client feedback: 18 December 2026, 1:28 AM. Approval withheld; revision 1.3 remains pending client approval.
+Latest client feedback: Prashant Mahajan, 18 December 2026, 3:27 PM. Approval withheld; revision 1.4 remains pending client approval.
 
 | Instruction | Detailed design | Business rules | Decisions | Planned tests |
 |---|---|---|---|---|
-| 1 — Export | Sections 2, 19, 21 | [BR-022](BUSINESS_RULES.md) | [DL-018, DL-022](DECISION_LOG.md) | T-022, T-023 |
+| 1 — Export | Sections 2, 19, 21 | [BR-022](BUSINESS_RULES.md) | [DL-018, DL-022, DL-026](DECISION_LOG.md) | T-022, T-023 |
 | 2 — Purchases | Sections 19, 22 | [BR-012, BR-013](BUSINESS_RULES.md) | [DL-007, DL-008, DL-009](DECISION_LOG.md) | T-005 |
 | 3 — Rejection | Sections 15, 16 | [BR-020](BUSINESS_RULES.md) | [DL-017](DECISION_LOG.md) | T-019, T-020 |
 | 4 — Variety | Section 15 | [BR-021](BUSINESS_RULES.md) | [DL-020](DECISION_LOG.md) | T-021 |
@@ -34,9 +34,11 @@ This is a proposed design, not a statement of implemented functionality or clien
 
 ## 2. Executive summary
 
-> Export sale is compared with the Raver maximum only. It must not be compared with the local market before rejection.
+> Export sale is compared with the Raver maximum price only, before any rejection step. Export sale must not be compared with the local market at any stage.
 
-Export benchmarking is a direct Raver-maximum price comparison under BR-022, with the mathematical interpretation pending original-BRD verification. Procurement fallback, rejection recovery and recorded-cost profitability are separate measures. Missing Raver maximum makes export comparison unavailable.
+Export benchmarking is a direct Raver-maximum price comparison under BR-022, with the mathematical interpretation pending original-BRD verification. Procurement fallback, rejection recovery and recorded-cost profitability are separate measures. Missing Raver maximum makes export comparison unavailable under proposed assumption DL-026.
+
+Normalise the original export sale rate, compare it with the same-day Raver maximum before rejection, then process rejection and calculate financial realisation. Rejection percentages use the gross quantity received for the lot, confirmed by the client at 3:27 PM. Salvage at the day's Local B price contributes to financial realisation only. This design remains pending approval; no implementation beyond the first slice is authorised without explicit client approval.
 
 Build a reproducible descriptive analytics foundation to compare export and local routes using documented costs, visible data quality and defensible market comparisons. Preserve every input row and report uncertainty alongside margins. Week 1 delivers documentation only. Approval is required before progressing beyond the first data slice.
 
@@ -144,7 +146,7 @@ Create a private manifest with file checksum, acquisition time, reporting period
 
 ## 15. Data cleaning and standardisation
 
-Apply documented transformations through code in a later phase. Standardise verified dates, currency and units under BR-001/BR-002. Preserve original values and correction reasons in private audit data. Jain G-9 is treated as G-9 in the cleaning steps. Preserve the original source value and store the standardised variety separately (BR-021, DL-020). BR-001 records the Q1 BRD thresholds with original-BRD verification pending (DL-001). The rejection percentage denominator remains unverified; do not assume processed quantity when decoding unitless percentages (DL-017). BR-020 confirms unitless rejection: 0=0%, 5=5%, 19=19%, 20=20%, 20.01=20.01 kg, 21=21 kg and 50=50 kg. Explicit valid units take precedence; negative, missing or contradictory critical values are flagged and quarantined when unresolved. No invented source columns or unverified channel mappings are accepted.
+Apply documented transformations through code in a later phase. Standardise verified dates, currency and units under BR-001/BR-002. Preserve original values and correction reasons in private audit data. Jain G-9 is treated as G-9 in the cleaning steps. Preserve the original source value and store the standardised variety separately (BR-021, DL-020). BR-001 records the Q1 BRD thresholds with original-BRD verification pending (DL-001). The client-confirmed rejection denominator is gross quantity received for that lot (DL-017, 18 December 2026, 3:27 PM); BR-020 defines the conversion. Do not substitute processed quantity. BR-020 confirms unitless rejection: 0=0%, 5=5%, 19=19%, 20=20%, 20.01=20.01 kg, 21=21 kg and 50=50 kg. Explicit valid units take precedence; negative, missing or contradictory critical values are flagged and quarantined when unresolved. No invented source columns or unverified channel mappings are accepted.
 
 ## 16. Data validation
 
@@ -178,7 +180,7 @@ flowchart TD
   Q --> R
 ```
 
-Raw rows = Loaded unchanged + Loaded with corrections + Quarantined rows. Reconciliation difference = raw rows − the sum of these outcomes = 0. Each source row receives exactly one final outcome under BR-015. Every assumption has a unique decision-log ID (DL-021). Quarantine retains source reference, reason and resolution history privately. Publish aggregate exclusions, known affected quantities and unknown-value counts. Duplicate/test exclusion is not deletion. Reconcile quantities and values separately from row counts; balanced counts alone do not prove correct economics.
+Source rows = accepted unchanged rows + accepted corrected rows + quarantined rows. The three statuses are mutually exclusive; loaded/accepted here means loaded for analysis, not export acceptance. Reconciliation difference = raw rows − the sum of these outcomes = 0. Each source row receives exactly one final outcome under BR-015, with source filename, source row identifier, processing status, correction details where applicable and quarantine reason where applicable. Duplicate, invalid and test rows remain traceable through the private audit or quarantine records; no source row disappears silently. Every assumption has a unique decision-log ID (DL-021). Quarantine retains source reference, reason and resolution history privately. Publish aggregate exclusions, known affected quantities and unknown-value counts. Duplicate/test exclusion is not deletion. Reconcile quantities and values separately from row counts; balanced counts alone do not prove correct economics.
 
 For each of the twelve supplied monthly registers, produce a reconciliation summary by file and sheet with raw, unchanged, corrected and quarantined row counts. Each file/sheet difference and the combined twelve-month difference must be zero. List missing registers separately; an absent month is not a zero-transaction month. Do not invent month names, source counts or completed reconciliation results before inspection. Repeat these controls on every run and retain the manifest/rule version.
 
@@ -206,14 +208,14 @@ flowchart TD
 
 This diagram is procurement only. Never average markets or choose the more favourable price. Export and Local A procurement use modal; Local B procurement uses minimum (DL-024), including the corresponding statistic from Jalgaon when fallback is authorised.
 
-Export follows a separate path: use valid same-day comparable Raver maximum only; otherwise flag unavailable. No Jalgaon fallback. BR-022 defines the mathematical interpretation pending original-BRD verification; rejection percentages, recovery revenue, packhouse/procurement expenses and Local B prices never adjust this benchmark. Multiple unresolved varieties do not justify arbitrary averaging. Local B recovery prices are a separate source concept from APMC benchmarks.
+Export follows a separate path: normalise the original export sale rate and compare it with valid same-day comparable Raver maximum before any rejection step; otherwise flag unavailable under proposed assumption DL-026. Then process rejection and calculate financial realisation. No Jalgaon fallback. BR-022 defines the mathematical interpretation pending original-BRD verification; rejection percentages, recovery revenue, packhouse/procurement expenses and Local B prices never adjust this benchmark. Multiple unresolved varieties do not justify arbitrary averaging. Local B recovery prices are a separate source concept from APMC benchmarks.
 
 | Comparison | Required statistic | Fallback |
 |---|---|---|
 | Export procurement | Raver modal | Same-day Jalgaon modal only when Raver has no data |
 | Local A procurement | Raver modal | Same-day Jalgaon modal only when Raver has no data |
 | Local B procurement | Raver minimum | Same-day Jalgaon minimum only when Raver has no data |
-| Export sale | Raver maximum only | None; comparison unavailable without valid Raver maximum |
+| Export sale | Raver maximum only | None; proposed unavailable treatment without valid Raver maximum (DL-026) |
 
 These current review requirements are recorded under DL-024 and tested by T-026; the direct export formula remains BR-022.
 
@@ -328,7 +330,7 @@ Begin locally; choose hosting, access controls, refresh ownership and secrets ha
 | ID | Acceptance condition | Evidence required later |
 |---|---|---|
 | AC-001 | All twelve delivered registers inventoried; every source row has one outcome | Manifest, checksums and T-010/T-024 zero-difference reconciliation; T-025 assumption register |
-| AC-002 | Verified units and validation applied each run; conflicts resolved before affected calculations | Resolved DL-001; confirmed DL-017 encoding; verified denominator and T-001–004, T-008, T-019–021 |
+| AC-002 | Verified units and validation applied each run; conflicts resolved before affected calculations | Resolved DL-001; confirmed DL-017 encoding; confirmed gross-lot denominator, verified source mappings and T-001–004, T-008, T-019–021 |
 | AC-003 | Duplicate/test exclusions and joins reconcile without multiplied amounts | Quarantine evidence and T-009, T-013 |
 | AC-004 | Genuine market provenance, ordering and same-day selection; gaps visible | Acquisition manifest and T-005, T-015, T-022, T-023, T-026 |
 | AC-005 | SQL measures match canonical rules and synthetic arithmetic with coverage | T-006/007, T-014, T-016–018 and join controls |
@@ -354,7 +356,7 @@ These acceptance criteria are delivery checks, not invented commercial profitabi
 
 ## 29. Assumptions and dependencies
 
-All provisional design choices are registered under DL-023; direct export formula interpretation is DL-022. DL-002/003 conversion assumptions, DL-004 processing cost, DL-006 missing recovery and DL-011 quarantine have distinct statuses in the log. No additional history, performance threshold, unknown operating cost or confirmed database key is assumed. Original report templates, market mappings, expenses, due dates, secure register access, compatible Python and reviewer availability are dependencies. CLIENT_QUESTIONS Q1 records BRD rate thresholds; preserve that evidence and verify it against the original BRD. DL-024 records channel benchmarks and DL-025 records current team context.
+All provisional design choices are registered under DL-023; direct export formula interpretation is DL-022. DL-002/003 conversion assumptions, DL-004 processing cost, DL-006 missing recovery and DL-011 quarantine have distinct statuses in the log. No additional history, performance threshold, unknown operating cost or confirmed database key is assumed. Original report templates, market mappings, expenses, due dates, secure register access, compatible Python and reviewer availability are dependencies. CLIENT_QUESTIONS Q1 records BRD rate thresholds; preserve that evidence and verify it against the original BRD. DL-024 records channel benchmarks and DL-025 records current team context. DL-017 confirms the gross-lot rejection denominator; DL-026 proposes missing export benchmark treatment.
 
 ## 30. Implementation milestones
 
@@ -371,7 +373,7 @@ No later milestone is represented as completed or assigned to a specific teammat
 
 ## 31. Client review and approval
 
-Team and mentor review should precede submission to Prashant Mahajan. Request approval of architecture, calculation boundaries, assumptions, privacy approach and dashboard/report mapping. Verify DL-001 against the original BRD and verify the rejection percentage denominator; review DL-022, document remaining limitations and record reviewer/date/outcome. Approval is pending. Do not progress beyond the first data slice without recorded design approval (DL-019). Client communication and approval records are handled through the agreed team review process.
+Team and mentor review should precede submission to Prashant Mahajan. Request approval of architecture, calculation boundaries, assumptions, privacy approach and dashboard/report mapping. Verify DL-001 against the original BRD and verify source-to-lot and gross-quantity field mappings; review DL-022, document remaining limitations and record reviewer/date/outcome. Approval is pending. Do not progress beyond the first data slice without recorded design approval (DL-019). Client communication and approval records are handled through the agreed team review process.
 
 ## 32. References and related documents
 
@@ -389,3 +391,4 @@ Team and mentor review should precede submission to Prashant Mahajan. Request ap
 | 1.1 Draft | 18 December 2026 | Applied all five mandatory client instructions with traceability; isolated procurement fallback from direct export benchmarking | Pending client approval; withheld at 1:28 AM review |
 | 1.2 Draft | 18 December 2026 | Prepared recovered local documentation for publication; added validation matrix, twelve-month controls and table construction sequence | Pending client approval |
 | 1.3 Draft | 18 December 2026 | Updated sourced rate thresholds, channel benchmark hierarchy, private CSV availability and Python 3.13.2 team setup | Pending client approval |
+| 1.4 Draft | 18 December 2026 | Applied 3:27 PM client clarification: original-rate comparison before rejection, gross-lot denominator and explicit row audit fields | Pending client approval |

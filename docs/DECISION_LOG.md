@@ -4,17 +4,20 @@ Project: HarvestIQ Phase 1 — Data Foundation and Market Analytics
 Release: 1.0 | Team: 14 | Organisation: LogicVeda Technologies
 Client: Tapi Valley Banana Growers Cooperative Society Ltd.
 Prepared by: Hasibur Rahman | Role: Single Point of Contact
-Date: 18 December 2026 | Version: 1.3 Draft | Approval: Pending client approval (withheld at review)
+Date: 18 December 2026 | Version: 1.4 Draft | Approval: Pending client approval (withheld at review)
 
 ## Source authority and status legend
 
-The supplied Week 1 brief and paraphrased client clarifications are evidence for this draft; the original BRD is unavailable in this checkout; twelve monthly CSV registers are available privately to the team but absent here. [CLIENT_QUESTIONS.md](CLIENT_QUESTIONS.md) is preserved as existing team evidence. Conflicts remain open, rather than being silently superseded. Earlier client response date is 17 December 2026. The five mandatory corrections recorded in the client review are dated 18 December 2026, 1:28 AM and take precedence for those topics; overall design approval was withheld. All team proposals are dated 18 December 2026. Only the five specifically requested client instructions are quoted; unrelated private correspondence is excluded.
+The supplied Week 1 brief and paraphrased client clarifications are evidence for this draft; the original BRD is unavailable in this checkout; twelve monthly CSV registers are available privately to the team but absent here. [CLIENT_QUESTIONS.md](CLIENT_QUESTIONS.md) is preserved as existing team evidence. Conflicts remain open, rather than being silently superseded. Earlier client response date is 17 December 2026. The earlier five mandatory corrections were recorded on 18 December 2026, 1:28 AM; overall design approval was withheld. The latest client clarification is dated 18 December 2026, 3:27 PM and supersedes earlier wording on comparison timing and the rejection denominator. All team proposals are dated 18 December 2026. Only the five specifically requested client instructions are quoted; unrelated private correspondence is excluded.
 
 - **Client confirmed:** recorded client instruction; does not imply approval of this design.
 - **Client-directed assumption:** client requested assumption status.
 - **Team-proposed assumption:** requires review before operational use.
 - **Pending clarification:** conflicting or insufficient evidence blocks affected implementation.
 - **Project requirement:** stated in supplied project brief.
+- **Confirmed BRD requirement:** independently verified against the original BRD; no original-BRD verification is claimed for DL-001.
+- **Client-confirmed assumption:** assumption explicitly confirmed by the client; distinct from a team proposal.
+- **Outstanding verification item:** evidence or source mapping remains unverified; not permission to guess.
 
 ## Decision summary
 
@@ -36,7 +39,7 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 | DL-014 | Farmer identity protection | Project requirement |
 | DL-015 | Ambiguous market varieties | Team-proposed assumption |
 | DL-016 | Profitability terminology | Team-proposed assumption |
-| DL-017 | Unitless rejection encoding | Client confirmed |
+| DL-017 | Rejection encoding and gross-lot denominator | Client instruction and client-confirmed assumption |
 | DL-018 | Export benchmark statistic | Client confirmed |
 | DL-019 | Design review gate | Project requirement |
 | DL-020 | Variety cleaning | Client confirmed |
@@ -45,6 +48,7 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 | DL-023 | Provisional architecture and mappings | Team-proposed assumption |
 | DL-024 | Channel-specific procurement benchmark | Confirmed in current review |
 | DL-025 | Team data and development setup | Reported team context |
+| DL-026 | Missing export Raver maximum | Team-proposed assumption |
 
 ## Detailed decisions
 
@@ -239,25 +243,24 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 - **Acceptance:** verify the linked rule and planned test in BUSINESS_RULES before operational use; unresolved dependencies prevent final approval.
 - **Outstanding dependency:** Confirm expense completeness and decision criteria.
 
-### DL-017 — Unitless rejection encoding
+### DL-017 — Rejection encoding and gross-lot denominator
 
-- **Status:** Client confirmed.
-- **Context and source:** Client design revision recorded in the review brief, 18 December 2026, 1:28 AM; overall approval withheld.
-- **Treatment:** Rejection without a unit: up to 20 is per cent, above 20 is kg. Explicit valid units take precedence.
-- **Rationale:** Resolve unitless values without price or field-name inference.
-- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
-- **Implementation impact:** BR-020; retain original value and interpreted unit. Percentage denominator still requires verification.
-- **Acceptance:** T-019 and T-020: boundary examples, explicit units and invalid records.
-- **Outstanding dependency:** Verify source mappings and the percentage denominator against the actual BRD/registers; do not assume processed quantity. Encoding itself is confirmed.
-
+- **Status:** Unit interpretation is a confirmed client instruction; gross-lot denominator is a client-confirmed assumption.
+- **Source/date:** Prashant Mahajan's client message dated 18 December 2026, 3:27 PM, as recorded in the revision brief.
+- **Treatment:** Explicit valid units take precedence. Without a unit, values up to and including 20 are percentages; above 20 are kg. Rejected quantity in kg = (rejection percentage / 100) × gross quantity received in kg for that lot.
+- **Rationale:** The client has confirmed the source quantity base; processed quantity must not be silently substituted.
+- **Implementation impact:** BR-005 and BR-020 use the gross lot base; packhouse cost continues to use verified processed kg. Preserve original values, gross-lot reference and interpreted units.
+- **Acceptance:** T-019 and T-020: for a 1,000 kg gross lot, unitless 20 means 200 kg and unitless 21 means 21 kg. Negative values, rejection above gross quantity and contradictory records fail validation.
+- **Outstanding verification:** Source-to-lot and gross-quantity field mappings require register inspection. The denominator definition is confirmed and is not an open question.
+- **History:** Revision 1.3's unresolved denominator status is superseded by the 3:27 PM client message.
 
 ### DL-018 — Export benchmark — Raver maximum only
 
 - **Status:** Client confirmed.
 - **Context and source:** Client design revision recorded in the review brief, 18 December 2026, 1:28 AM; overall approval withheld.
-- **Treatment:** Export sale is compared with the Raver maximum only. It must not be compared with the local market before rejection. If valid same-day comparable Raver maximum is absent, comparison is unavailable. No Jalgaon fallback or expense/recovery adjustment.
+- **Treatment:** Export sale is compared with the Raver maximum price only, before any rejection step. Export sale must not be compared with the local market at any stage. If valid same-day comparable Raver maximum is absent, propose comparison unavailable under DL-026. No Jalgaon fallback or expense/recovery adjustment.
 - **Rationale:** Direct sale-price benchmarking must remain separate from route profitability.
-- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Dates:** initial client instruction 18 December 2026, 1:28 AM; DL-018 updated by 18 December 2026, 3:27 PM for explicit comparison sequence where applicable.
 - **Implementation impact:** BR-022; separate export path from procurement fallback.
 - **Acceptance:** T-022 and T-023.
 - **Outstanding dependency:** Verify original BRD and formula under DL-022.
@@ -281,7 +284,7 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 - **Context and source:** Client design revision recorded in the review brief, 18 December 2026, 1:28 AM; overall approval withheld.
 - **Treatment:** Jain G-9 is treated as G-9 in the cleaning steps. Preserve original source value; store standardised variety separately.
 - **Rationale:** Retain traceability while normalising known synonym.
-- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Dates:** initial client evidence 18 December 2026, 1:28 AM; proposal recorded 18 December 2026.
 - **Implementation impact:** BR-021; cleaning correction audit.
 - **Acceptance:** T-021.
 - **Outstanding dependency:** Verify register field mapping; do not overwrite source files.
@@ -290,9 +293,9 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 
 - **Status:** Client confirmed.
 - **Context and source:** Client design revision recorded in the review brief, 18 December 2026, 1:28 AM; overall approval withheld.
-- **Treatment:** Every row of our files is accounted for in the design, and each assumption is listed in the decision log. Raw rows = loaded unchanged + loaded with corrections + quarantined rows; reconciliation difference = 0. Exactly one final outcome per source row. Every assumption receives a unique DL ID.
+- **Treatment:** Every row of our files is accounted for in the design, and each assumption is listed in the decision log. Source rows = accepted unchanged rows + accepted corrected rows + quarantined rows; reconciliation difference = 0. Exactly one mutually exclusive final outcome per source row, for every monthly register and the combined twelve-month dataset; source filename, source row identifier, processing status, correction details and quarantine reason are retained. Every assumption receives a unique DL ID.
 - **Rationale:** Prevent dropped or double-counted rows and undocumented assumptions.
-- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Dates:** initial client evidence 18 December 2026, 1:28 AM; proposal recorded 18 December 2026.
 - **Implementation impact:** BR-015; block acceptance if row difference is non-zero or an assumption is unregistered.
 - **Acceptance:** T-010, T-024 and T-025.
 - **Outstanding dependency:** Verify source-row ingestion boundary and register inventory.
@@ -301,9 +304,9 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 
 - **Status:** Team-proposed assumption.
 - **Context and source:** Client design revision recorded in the review brief, 18 December 2026, 1:28 AM; overall approval withheld.
-- **Treatment:** Export price variance = Export sale price per kg − Raver maximum price per kg. Mathematical interpretation pending verification against the original BRD.
+- **Treatment:** Export price variance = normalised original export sale price per kg − same-day Raver maximum price per kg, evaluated before any rejection step. Then process rejection and financial realisation separately. Mathematical interpretation pending verification against the original BRD.
 - **Rationale:** Express the confirmed Raver-only instruction as a direct comparable price difference.
-- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Dates:** initial client evidence 18 December 2026, 1:28 AM; proposal recorded 18 December 2026.
 - **Implementation impact:** BR-022; same-day comparable prices in INR/kg; no cost, rejection, recovery, Local B or Jalgaon inputs.
 - **Acceptance:** T-022 expects INR 5/kg from 35 −30; T-023 expects unavailable without Raver.
 - **Outstanding dependency:** Original BRD verification; the formula is proposed, not separately client-approved.
@@ -311,14 +314,14 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 ## Outstanding questions
 
 1. Verify the thresholds recorded in DL-001 against the correct Tapi Valley BRD; do not import another client's wheat or paddy rules.
-2. Confirm source keys, transaction-to-channel mapping (Export, Local A, Local B), grade mapping, processing eligibility, rejection denominator and recovery matching.
+2. Confirm source keys, transaction-to-channel mapping (Export, Local A, Local B), grade mapping, processing eligibility, gross-quantity field mapping and recovery matching.
 3. Confirm contractual due dates, partial-payment allocation, expense coverage, channel mapping and comparable market varieties.
 4. Access the twelve monthly CSV registers already available privately to the team, and verify the correct report template and source period securely. CLIENT_QUESTIONS Q14 describes a Monthly Board Summary; verify the original template and units before reproducing it.
 5. Agree how board decisions will use coverage and uncertainty; no numerical return threshold is confirmed.
 
 ## Assumption review procedure
 
-Every assumption, including provisional design choices, must have a unique decision-log ID. The assumption index is DL-002, DL-003 (conversions), DL-004 (packhouse), DL-006 (missing recovery), DL-009 (missing procurement benchmark), DL-011 (quarantine), DL-015 (variety comparability), DL-016 (margin terminology), DL-022 (export formula) and DL-023 (provisional architecture). Original-BRD verification under DL-001 and the denominator dependency in DL-017 do not authorise guessed values.
+Every assumption, including provisional design choices, must have a unique decision-log ID. The assumption index is DL-002, DL-003 (conversions), DL-004 (packhouse), DL-006 (missing recovery), DL-009 (missing procurement benchmark), DL-011 (quarantine), DL-015 (variety comparability), DL-016 (margin terminology), DL-022 (export formula), DL-023 (provisional architecture) and DL-026 (missing export benchmark). Original-BRD verification under DL-001 does not authorise guessed values. DL-017 confirms the gross-lot denominator; source field mapping still requires inspection.
 
 Hasibur coordinates clarification through the agreed team and client review process. Record evidence date, reviewer, outcome and affected IDs. Update proposals only after review, retaining prior rationale in change history. Revalidate affected calculations and first-slice acceptance before scaling beyond the design gate (DL-019).
 
@@ -328,7 +331,7 @@ Hasibur coordinates clarification through the agreed team and client review proc
 - **Context and source:** Client design revision recorded in the review brief, 18 December 2026, 1:28 AM; overall approval withheld.
 - **Treatment:** The proposed modules, table grains, allocations, same-day variety matching,  rounding convention, reporting layouts, tooling and deployment choices are design proposals pending team/client review.
 - **Rationale:** Document design assumptions without implying verified source schemas or assigned implementation ownership.
-- **Dates:** client instruction 18 December 2026, 1:28 AM; documentation revision/proposal 18 December 2026.
+- **Dates:** initial client evidence 18 December 2026, 1:28 AM; proposal recorded 18 December 2026.
 - **Implementation impact:** DESIGN_DOCUMENT sections 11–29 and BUSINESS_RULES conventions; retain private raw values and verify keys before joins.
 - **Acceptance:** Team review of AC-001–AC-009 and T-025; no proposal becomes an approved source fact without evidence.
 - **Outstanding dependency:** Correct BRD, registers, report formats, compatible environment and hosting decision.
@@ -341,14 +344,15 @@ Hasibur coordinates clarification through the agreed team and client review proc
 | 1.1 Draft | 18 December 2026 | Applied client review at 1:28 AM; previous DL-018 Jalgaon export fallback is superseded and prohibited; rejection encoding confirmed | Pending client approval; approval withheld |
 | 1.2 Draft | 18 December 2026 | Preserved recovered local content; documented superseded interpretations and publication diagnosis | Pending client approval |
 | 1.3 Draft | 18 December 2026 | Applied current review: sourced rate thresholds, channel benchmarks and team context | Pending client approval |
+| 1.4 Draft | 18 December 2026 | Applied 3:27 PM client clarification; denominator confirmed and original-rate sequence explicit | Pending client approval |
 
 ## Superseded interpretations
 
-The earlier DL-018 permission to use Jalgaon for export comparisons is superseded by the 18 December 2026, 1:28 AM client correction. It is prohibited in the active rules. Export benchmarking is solely the direct Raver-maximum price comparison; rejection recovery and recorded-cost profitability are separate analyses. Earlier uncertainty about unitless rejection encoding is resolved by DL-017; the percentage-to-kg denominator still requires verification. Historical versions remain in Git for audit purposes.
+The earlier DL-018 permission to use Jalgaon for export comparisons is superseded by the 18 December 2026, 1:28 AM client correction. It is prohibited in the active rules. Export benchmarking is solely the direct Raver-maximum price comparison; rejection recovery and recorded-cost profitability are separate analyses. Earlier uncertainty about unitless rejection encoding is resolved by DL-017; the percentage-to-kg denominator is confirmed as gross quantity received for the lot by the 3:27 PM client clarification. Historical versions remain in Git for audit purposes.
 
 ## Publication recovery history
 
-Revision 1.2 preserves the populated local documentation from commits 64e393b and b9f1a38. Inspection found the original 0cf0f98 document blobs empty, while the completed text initially existed only in subsequent local commits. Revision 1.2 was published on the documentation branch; main remains subject to PR review and merge. This establishes an unpublished-content problem rather than missing local work. Publication and remote content checks must be reported from actual results; no design approval follows from publication.
+Revision 1.2 preserves the populated local documentation from commits 64e393b and b9f1a38. Inspection found the original 0cf0f98 document blobs empty, while the completed text initially existed only in subsequent local commits. Revision 1.2 was published on the documentation branch; PR #2 was subsequently merged into main as 44a3107. Revision 1.4 starts from that merged main; its new PR still requires review and merge. This establishes an unpublished-content problem rather than missing local work. Publication and remote content checks must be reported from actual results; no design approval follows from publication.
 
 ## Additional review decisions — 18 December 2026
 
@@ -371,3 +375,13 @@ Revision 1.2 preserves the populated local documentation from commits 64e393b an
 - **Implementation impact:** Verify private register inventory and reproduce the documented environment before implementation; no dependency or configuration changes here.
 - **Acceptance:** Inspect twelve private files and environment versions in the approved team environment; no claim of completed inspection here.
 - **Outstanding dependency:** Secure access and environment reproduction.
+
+### DL-026 — Missing export Raver maximum
+
+- **Status:** Team-proposed assumption; not recorded as client-approved missing-data treatment.
+- **Source/date:** Revision brief following Prashant Mahajan's 18 December 2026, 3:27 PM clarification; proposal recorded 18 December 2026.
+- **Treatment:** When a valid comparable same-day Raver maximum is unavailable, leave the export comparison unavailable with a reason and affected coverage. No Jalgaon, other date or local-price substitute.
+- **Rationale:** Preserve the confirmed Raver-only constraint without inventing a benchmark.
+- **Implementation impact:** BR-022, T-023; independent from procurement fallback under DL-008 and financial salvage under DL-005/006.
+- **Acceptance:** Missing/invalid Raver maximum yields unavailable even when Jalgaon has data.
+- **Outstanding review:** Client review of this proposed missing-data treatment; design approval remains pending.
