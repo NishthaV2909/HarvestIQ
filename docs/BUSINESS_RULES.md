@@ -1,7 +1,7 @@
 # HarvestIQ Phase 1 — Business Rules
 
 Release 1.0 | Team 14 | Hasibur Rahman, Single Point of Contact
-18 December 2026 | Version 1.3 Draft | Approval pending client approval (withheld at review)
+18 December 2026 | Version 1.4 Draft | Approval pending client approval (withheld at review)
 
 ## Purpose, terminology and scope
 
@@ -9,9 +9,9 @@ This is the authoritative calculation specification for the proposed descriptive
 
 Amounts are INR, quantities kg and analytical rates INR/kg. Source names below describe logical inputs, not verified register column names. Decisions remain subject to the explicit review statuses in the log.
 
-## Mandatory client instructions — 18 December 2026, 1:28 AM
+## Mandatory client instructions — updated 18 December 2026, 3:27 PM
 
-> Export sale is compared with the Raver maximum only. It must not be compared with the local market before rejection.
+> Export sale is compared with the Raver maximum price only, before any rejection step. Export sale must not be compared with the local market at any stage.
 
 > Reference market: Raver for purchases, Jalgaon only on a day when Raver has no data.
 
@@ -31,7 +31,7 @@ Every rule below specifies required inputs, output and aggregation. Missing requ
 | BR-002 | Standard quantity = recorded quantity × unit weight; kg=1, carton=13, quintal=100 | kg; sum eligible quantities | One carton equals 13 kg per current review; contradictory explicit weights are unresolved. Negative/invalid quantities flagged; returns require verified separate semantics. DL-002, DL-003, DL-011 |
 | BR-003 | Procurement cost = Σ(purchased kg × purchase INR/kg), using matched eligible purchase lines | INR; additive at purchase-line grain | Investigate disagreement with recorded amounts; do not count the same purchase again after a sales join. DL-010, DL-013 |
 | BR-004 | Weighted purchase price = Σ(quantity × price) / Σ(quantity) on the same complete-price subset | INR/kg; recompute numerator/denominator per group | Report priced kg versus total kg; missing-rate purchases are excluded only from the priced subset. DL-001, DL-016 |
-| BR-005 | Rejection rate = rejected kg / processed kg ×100; acceptance rate = accepted kg / processed kg ×100 | %; ratio of summed matched batch quantities | Require non-negative quantities and accepted + rejected = processed, or explicit documented loss category. Reject > processed quarantines affected batch. Unitless encoding is confirmed in BR-020; converting percentages to kg still requires a verified denominator. DL-011, DL-017 |
+| BR-005 | Lot rejection rate = rejected kg / gross received kg ×100; lot acceptance rate = accepted kg / gross received kg ×100 | %; ratio of summed matched batch quantities | Require non-negative quantities and reconcile gross received kg to accepted + rejected kg plus any explicitly documented other disposition. Rejected kg above gross received kg fails validation. Do not equate gross received quantity with packhouse-processed quantity unless verified. DL-017 confirms the source percentage denominator; packhouse cost still uses processed kg under BR-006. DL-011, DL-017 |
 | BR-006 | Packhouse cost = verified processed kg ×3 | INR; sum once per processing batch | Includes accepted and rejected kg. Missing processing eligibility makes cost unavailable, not zero. DL-004 |
 | BR-007 | Estimated recovery = rejected kg × valid same-day matching Local B INR/kg; prefer reliably matched actual recovery once | INR; sum disjoint recovery allocations | Zero rejected kg → INR 0 without needing a price. Otherwise absent actual recovery and absent Local B → unavailable. Partially matched recovery requires disjoint kg allocations; unmatched/unallocatable records stay unresolved. Mark actual versus estimated; never include matched Local B sale twice. DL-005, DL-006 |
 | BR-008 | Local revenue = Σ(local sold kg × local sale INR/kg); export revenue = Σ(accepted exported kg × export sale INR/kg) | INR; sum unique sale allocations | Respect verified Export/Local A/Local B mapping. Recovery sales included in export-route analysis cannot also be added as independent local-route proceeds in combined totals. DL-005, DL-013, DL-016 |
@@ -41,20 +41,29 @@ Every rule below specifies required inputs, output and aggregation. Missing requ
 | BR-012 | Procurement only: select valid same-day comparable Raver; Jalgaon permitted only when Raver has no data that day; otherwise unavailable | Market selection per date/variety; no aggregation across candidates | Preserve source, original market name, canonical mapping, selected statistic, acquisition date and fallback flag. Ambiguous varieties unavailable. If Raver has data but it is invalid or incomparable, flag the purchase comparison unavailable; this does not authorise Jalgaon. Never average markets or select the more favourable price. Procurement benchmark statistic follows the verified channel: Export and Local A use modal; Local B uses minimum (DL-024). Export follows BR-022 separately. DL-007–DL-009, DL-015, DL-018 |
 | BR-013 | Procurement variance = purchase INR/kg − benchmark INR/kg; variance % = difference / benchmark ×100 | INR/kg and %; group comparison uses matched kg weights | Require positive benchmark, same dates and comparable grades. Positive means purchase above benchmark, not automatically poor performance. Export sale variance follows BR-022 and never this fallback rule. Missing prices reduce reported comparison coverage. DL-007–DL-009, DL-018 |
 | BR-014 | Signed payment difference = settlement date − contractual due date; settled days overdue = max(0, difference); unpaid overdue = max(0, reporting date − due date) | Calendar days; report distribution and outstanding amounts separately | Missing due date → unavailable; never invent terms. Missing payment date requires verified unpaid status, not assumed delinquency. Preserve negative signed differences for early payment. Partial settlements require verified allocations; do not duplicate invoice values. DL-011, DL-016 |
-| BR-015 | Raw rows = Loaded unchanged + Loaded with corrections + Quarantined rows; reconciliation difference = raw rows − (loaded unchanged + loaded with corrections + quarantined rows) = 0; loaded = unchanged + corrected; loading rate = loaded / raw ×100 | Rows and %; sum row outcomes then ratio | Every source row has exactly one final outcome and private file/sheet/row reference. Every assumption has a unique decision-log ID (DL-021). Empty input yields unavailable rate. Corrections retain rule ID and before/after audit values privately. DL-011, DL-013 |
+| BR-015 | Source rows = accepted unchanged rows + accepted corrected rows + quarantined rows; reconciliation difference = raw rows − (loaded unchanged + loaded with corrections + quarantined rows) = 0; loaded = unchanged + corrected; loading rate = loaded / raw ×100 | Rows and %; sum row outcomes then ratio | For every monthly register and the combined twelve-month dataset, every source row has exactly one mutually exclusive final outcome. Preserve source filename, source row identifier, processing status, correction details and quarantine reason; duplicate, invalid and test rows remain traceable. Accepted means analytically loaded, not export-grade acceptance. Every assumption has a unique decision-log ID (DL-021). Empty input yields unavailable rate. Corrections retain rule ID and before/after audit values privately. DL-011, DL-013 |
 | BR-016 | Confirm duplicates using full-row comparison, provenance and business context; identify test records separately | Counts/known kg by exclusion reason | Repeated transaction ID alone insufficient. Confirmed duplicates and tests are quarantined with distinct reasons; no raw deletion. Unknown critical fields quarantined; optional missing fields flagged. DL-011, DL-013 |
 | BR-017 | Farmer analysis uses anonymised party codes; reject public names, mobile numbers and reversible public identity mappings | Privacy acceptance is pass/fail after output review | Source references, corrections and quarantine detail remain access-controlled; public data quality note is aggregate. DL-014 |
 | BR-018 | Public market checks: price >0, minimum ≤ modal ≤ maximum; unique date/market/commodity/variety observations | Validation counts and coverage; preserve source units | Banana, Maharashtra; map market names explicitly; no silent choice among conflicting duplicates. Verify price and arrivals units independently; arrivals must not be converted using price units. Preserve originals and missing dates. DL-007–DL-009, DL-015 |
 | BR-019 | Reconcile purchases, batch inputs, sale allocations and payments at their own grains before joins | INR/kg/rows as appropriate; control totals before and after joins | Pre-aggregate child tables or use verified allocation bridges; prevent many-to-many multiplication. Unmatched quantities remain visible, with no invented foreign keys. Repeated runs on identical input/rules must reproduce outcomes and totals. DL-011, DL-013, DL-019 |
-| BR-020 | Explicit valid rejection units take precedence. Unitless values 0 through 20 inclusive are percentages; above 20 are kg | % or kg as interpreted; convert percentages to kg only after verifying the source percentage denominator; do not assume it is processed input | 0=0%; 5=5%; 19=19%; 20=20%; 20.01=20.01 kg; 21=21 kg; 50=50 kg. Missing, negative, contradictory or unsupported units are flagged and unresolved critical records quarantined. Explicit percentages >100 and kg above processed input fail validation. DL-017 |
+| BR-020 | Explicit valid rejection units take precedence. Unitless values 0 through 20 inclusive are percentages; above 20 are kg | % or kg as interpreted; Rejected quantity in kg = (rejection percentage / 100) × gross quantity received in kg for that lot; denominator is a client-confirmed assumption dated 18 December 2026, 3:27 PM | 0=0%; 5=5%; 19=19%; 20=20%; 20.01=20.01 kg; 21=21 kg; 50=50 kg. Missing, negative, contradictory or unsupported units are flagged and unresolved critical records quarantined. Explicit percentages >100 and kg above gross quantity received fail validation; missing gross quantity prevents conversion and flags the affected record. DL-017 |
 | BR-021 | Preserve original variety and store standardised variety separately; map Jain G-9 to G-9 | Categorical; count corrections, never overwrite raw files | Missing/unknown varieties remain flagged and cannot be arbitrarily matched to a market grade. DL-020 |
-| BR-022 | Export price variance = Export sale price per kg − Raver maximum price per kg | INR/kg; aggregate using matched export kg weights with coverage | Mathematical interpretation pending verification against original BRD (DL-022). Valid same-day comparable Raver maximum required; unavailable otherwise. No Jalgaon, local market/Local B, rejection percentage, recovery, packhouse or procurement adjustments. Recovery and recorded-cost profitability remain separate. DL-018, DL-022 |
+| BR-022 | Export price variance = normalised original export sale price per kg − same-day Raver maximum price per kg | INR/kg; aggregate using matched export kg weights with coverage | Mathematical interpretation pending verification against original BRD (DL-022). Compare the original normalised export sale rate before any rejection step. Valid same-day comparable Raver maximum required; unavailable otherwise under proposed assumption DL-026. No Jalgaon, local market/Local B, rejection percentage, recovery, packhouse or procurement adjustments. Recovery and recorded-cost profitability remain separate. DL-018, DL-022 |
+
+## Export comparison and financial sequence
+
+1. Normalise the original export sale rate to INR/kg using BR-001.
+2. Compare that rate with the same-day Raver maximum price under BR-022, before any rejection step. Missing Raver maximum yields unavailable under proposed assumption DL-026.
+3. Interpret rejection under BR-020 using gross quantity received for the lot where a percentage is recorded; retain explicit valid units.
+4. Calculate financial realisation, including accepted export revenue, actual or estimated salvage revenue at the day's Local B price, and documented costs under BR-006–BR-011.
+
+Local B salvage is a financial calculation, never an export benchmark. The normalised original export sale rate is not net financial realisation.
 
 ## Hypothetical validation example — not client findings
 
 This profitability example is separate from export market benchmarking and supplies no Raver benchmark.
 
-One 1,000 kg input batch has 900 kg accepted and 100 kg rejected, purchase rate INR 18/kg, export rate INR 35/kg and Local B recovery INR 15/kg. The hypothetical unprocessed local alternative sells all 1,000 kg at INR 25/kg. No other costs exist in this example only; this is not an assertion about the client's costs.
+For this hypothetical example only, gross received quantity and packhouse-processed input are both 1,000 kg. The batch has 900 kg accepted and 100 kg rejected, purchase rate INR 18/kg, export rate INR 35/kg and Local B recovery INR 15/kg. The hypothetical unprocessed local alternative sells all 1,000 kg at INR 25/kg. No other costs exist in this example only; this is not an assertion about the client's costs.
 
 | Measure | Calculation | Expected result |
 |---|---|---|
@@ -92,8 +101,8 @@ These are acceptance specifications, not executed implementation tests. Each exp
 | T-016 | Due 10 Dec, paid 8 Dec; unpaid as of 18 Dec | Signed −2, overdue 0; unpaid overdue 8 days; missing due date unavailable | BR-014 |
 | T-017 | Verified actual recovery also present as Local B sale | Count once; disclose actual recovery and matched kg | BR-007, BR-008 |
 | T-018 | Full hypothetical example above | All stated amounts and percentages reproduced | BR-003–BR-011 |
-| T-019 | Unitless 0, 5, 19, 20, 20.01, 21, 50 | 0%, 5%, 19%, 20%, 20.01 kg, 21 kg, 50 kg; percentage-to-kg conversion unavailable without verified denominator | BR-020 |
-| T-020 | Explicit 5 kg; explicit 21%; negative, missing or contradictory rejection | Respect explicit valid units; unresolved invalid critical records quarantined with reason | BR-020 |
+| T-019 | Unitless 0, 5, 19, 20, 20.01, 21, 50 | 0%, 5%, 19%, 20%, 20.01 kg, 21 kg, 50 kg; on a hypothetical 1,000 kg gross lot, 20 means 200 kg rejected; 21 means 21 kg rejected, not 21% | BR-020 |
+| T-020 | Gross lot 100 kg: explicit 5 kg, explicit 21%, unitless −1, explicit 101 kg, missing gross or contradictory units | 5 kg; 21 kg; flag negative and excess rejection; missing gross prevents percentage conversion; quarantine unresolved critical records | BR-020 |
 | T-021 | Jain G-9 source variety | Original remains Jain G-9; standardised value G-9; correction logged | BR-021 |
 | T-022 | Export INR 35/kg, Raver maximum INR 30/kg; vary recovery and costs | Export variance INR 5/kg unchanged by rejection, recovery, packhouse, procurement or local prices | BR-022 |
 | T-023 | Export Raver maximum missing/invalid, Jalgaon valid | Export comparison unavailable; Jalgaon never substituted | BR-022 |
@@ -112,3 +121,4 @@ Twelve monthly CSV registers are available to the team locally, according to the
 | 1.1 Draft | 18 December 2026 | Applied five mandatory client instructions; separated export benchmark from procurement fallback and profitability | Pending client approval; withheld at 1:28 AM review |
 | 1.2 Draft | 18 December 2026 | Preserved complete recovered rule specification for publication; no business formula changes | Pending client approval |
 | 1.3 Draft | 18 December 2026 | Recorded BRD thresholds with source limitation; channel-specific procurement statistics; current team context | Pending client approval |
+| 1.4 Draft | 18 December 2026 | Applied 3:27 PM client instructions: pre-rejection original-rate comparison, confirmed gross-lot denominator and complete audit fields | Pending client approval |
