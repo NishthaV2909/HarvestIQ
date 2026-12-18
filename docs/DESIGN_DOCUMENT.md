@@ -6,7 +6,7 @@ Project: HarvestIQ — Data Foundation and Market Analytics | Release 1.0
 Organisation: LogicVeda Technologies | Team 14
 Client: Tapi Valley Banana Growers Cooperative Society Ltd.
 Prepared by: Hasibur Rahman, Single Point of Contact
-Date: 18 December 2026 | Version: 1.2 Draft | Approval: Pending client approval (withheld at review)
+Date: 18 December 2026 | Version: 1.3 Draft | Approval: Pending client approval (withheld at review)
 
 ## Client Review — Five Mandatory Business Rules
 
@@ -20,7 +20,7 @@ Date: 18 December 2026 | Version: 1.2 Draft | Approval: Pending client approval 
 
 5. Every row of our files is accounted for in the design, and each assumption is listed in the decision log.
 
-Client feedback: 18 December 2026, 1:28 AM. Approval withheld; revision 1.2 remains pending client approval.
+Client feedback: 18 December 2026, 1:28 AM. Approval withheld; revision 1.3 remains pending client approval.
 
 | Instruction | Detailed design | Business rules | Decisions | Planned tests |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ Client feedback: 18 December 2026, 1:28 AM. Approval withheld; revision 1.2 rema
 | 4 — Variety | Section 15 | [BR-021](BUSINESS_RULES.md) | [DL-020](DECISION_LOG.md) | T-021 |
 | 5 — Reconciliation | Sections 14, 17, 29 | [BR-015](BUSINESS_RULES.md) | [DL-021, DL-023](DECISION_LOG.md) | T-010, T-024, T-025 |
 
-The user authorised populating these existing empty documents on 18 December. This is a proposed design, not a statement of implemented functionality or client approval. [Decision log](DECISION_LOG.md) owns decisions; [business rules](BUSINESS_RULES.md) owns calculations.
+This is a proposed design, not a statement of implemented functionality or client approval. [Decision log](DECISION_LOG.md) owns decisions; [business rules](BUSINESS_RULES.md) owns calculations.
 
 ## 2. Executive summary
 
@@ -42,7 +42,7 @@ Build a reproducible descriptive analytics foundation to compare export and loca
 
 ## 3. Project background
 
-The cooperative purchases bananas from members, processes selected produce for Gulf export and sells rejected produce locally at the relevant Local B price. The board is assessing expansion next year. Available history is limited to supplied documents; the registers and correct Tapi Valley BRD are not present in this checkout.
+The cooperative purchases bananas from members, processes selected produce for Gulf export and sells rejected produce locally at the relevant Local B price. The board is assessing expansion next year. Available history is limited to supplied documents; twelve monthly CSV registers are available privately to the team; those files and the original Tapi Valley BRD are not present in this checkout.
 
 ## 4. Business problem
 
@@ -107,9 +107,9 @@ Module names describe responsibilities, not existing filenames.
 
 ## 11. Proposed technology stack
 
-The repository declares pandas, polars, duckdb, pyarrow, pandera, streamlit and pytest, without pinned versions. Preserve that file and select one dataframe approach consistently after team review. Proposed stack: Python 3.11+, Pandas or Polars for transformations, PyArrow/Parquet for typed storage, Pandera for validation, DuckDB and SQL for analytics, Streamlit for presentation and Pytest for testing. GitHub Actions and Docker are later proposals, not existing infrastructure. Great Expectations is unnecessary when Pandera is used. SQL and Parquet are technologies/formats, not additional pip packages.
+The repository declares pandas, polars, duckdb, pyarrow, pandera, streamlit and pytest, without pinned versions. Preserve that file and select one dataframe approach consistently after team review. Documented team setup: Python 3.13.2 with a virtual environment (DL-025). Proposed stack: Python 3.13.2, Pandas or Polars for transformations, PyArrow/Parquet for typed storage, Pandera for validation, DuckDB and SQL for analytics, Streamlit for presentation and Pytest for testing. GitHub Actions and Docker are later proposals, not existing infrastructure. Great Expectations is unnecessary when Pandera is used. SQL and Parquet are technologies/formats, not additional pip packages.
 
-Local inspection found Python 3.9.6, no project virtual environment and none of the seven declared packages. System pip reported no broken installed dependencies, which does not establish project readiness. Docker and Markdown/Mermaid validators were not found. Do not install this stack into the incompatible system interpreter; a compatible interpreter and agreed environment are outstanding setup dependencies. No dependencies were changed.
+The current review records Python 3.13.2 with a virtual environment as the team setup. Earlier checks used this checkout's system interpreter and do not describe the team's environment. Reproducing the team setup and verifying all declared imports remain implementation prerequisites; no environment or dependencies are changed by this documentation revision.
 
 ## 12. System architecture
 
@@ -133,7 +133,7 @@ Original files are immutable and private. Approved here means validated and revi
 
 | Source | Intended use | Availability / dependency |
 |---|---|---|
-| Twelve monthly client registers | Purchases, sales, processing, rejection and payments where recorded | Not available locally; schema, months, keys and row counts unknown |
+| Twelve monthly client registers | Purchases, sales, processing, rejection and payments where recorded | Twelve monthly CSV registers available to the team locally per current review; absent from this checkout; schema, months, keys and row counts unverified |
 | Correct Tapi Valley BRD and expense evidence | Source definitions, scope and applicable costs | Not available locally; never substitute another client's BRD |
 | Monthly Board Summary | Grade, bought quantity, average rate, sold quantity, average sale, rejected quantity by Export/Local A/Local B | Described in CLIENT_QUESTIONS Q14; original template and units need verification |
 | Public Banana/Maharashtra market files | Prices, arrivals and comparison coverage | Future acquisition only; no dataset downloaded in Week 1 |
@@ -144,7 +144,7 @@ Create a private manifest with file checksum, acquisition time, reporting period
 
 ## 15. Data cleaning and standardisation
 
-Apply documented transformations through code in a later phase. Standardise verified dates, currency and units under BR-001/BR-002. Preserve original values and correction reasons in private audit data. Jain G-9 is treated as G-9 in the cleaning steps. Preserve the original source value and store the standardised variety separately (BR-021, DL-020). DL-001's rate conflict and the unverified percentage denominator block affected conversions. BR-020 confirms unitless rejection: 0=0%, 5=5%, 19=19%, 20=20%, 20.01=20.01 kg, 21=21 kg and 50=50 kg. Explicit valid units take precedence; negative, missing or contradictory critical values are flagged and quarantined when unresolved. No invented source columns or unverified channel mappings are accepted.
+Apply documented transformations through code in a later phase. Standardise verified dates, currency and units under BR-001/BR-002. Preserve original values and correction reasons in private audit data. Jain G-9 is treated as G-9 in the cleaning steps. Preserve the original source value and store the standardised variety separately (BR-021, DL-020). BR-001 records the Q1 BRD thresholds with original-BRD verification pending (DL-001). The rejection percentage denominator remains unverified; do not assume processed quantity when decoding unitless percentages (DL-017). BR-020 confirms unitless rejection: 0=0%, 5=5%, 19=19%, 20=20%, 20.01=20.01 kg, 21=21 kg and 50=50 kg. Explicit valid units take precedence; negative, missing or contradictory critical values are flagged and quarantined when unresolved. No invented source columns or unverified channel mappings are accepted.
 
 ## 16. Data validation
 
@@ -180,7 +180,7 @@ flowchart TD
 
 Raw rows = Loaded unchanged + Loaded with corrections + Quarantined rows. Reconciliation difference = raw rows − the sum of these outcomes = 0. Each source row receives exactly one final outcome under BR-015. Every assumption has a unique decision-log ID (DL-021). Quarantine retains source reference, reason and resolution history privately. Publish aggregate exclusions, known affected quantities and unknown-value counts. Duplicate/test exclusion is not deletion. Reconcile quantities and values separately from row counts; balanced counts alone do not prove correct economics.
 
-For each of the twelve supplied monthly registers, produce a reconciliation summary by file and sheet with raw, unchanged, corrected and quarantined row counts. Each file/sheet difference and the combined twelve-month difference must be zero. List missing registers separately; an absent month is not a zero-transaction month. Do not invent month names, source counts or completed reconciliation results before delivery. Repeat these controls on every run and retain the manifest/rule version.
+For each of the twelve supplied monthly registers, produce a reconciliation summary by file and sheet with raw, unchanged, corrected and quarantined row counts. Each file/sheet difference and the combined twelve-month difference must be zero. List missing registers separately; an absent month is not a zero-transaction month. Do not invent month names, source counts or completed reconciliation results before inspection. Repeat these controls on every run and retain the manifest/rule version.
 
 ## 18. Public market data integration
 
@@ -204,9 +204,18 @@ flowchart TD
   M --> T
 ```
 
-This diagram is procurement only. Never average markets or choose the more favourable price. Procurement modal is proposed pending review (DL-023).
+This diagram is procurement only. Never average markets or choose the more favourable price. Export and Local A procurement use modal; Local B procurement uses minimum (DL-024), including the corresponding statistic from Jalgaon when fallback is authorised.
 
 Export follows a separate path: use valid same-day comparable Raver maximum only; otherwise flag unavailable. No Jalgaon fallback. BR-022 defines the mathematical interpretation pending original-BRD verification; rejection percentages, recovery revenue, packhouse/procurement expenses and Local B prices never adjust this benchmark. Multiple unresolved varieties do not justify arbitrary averaging. Local B recovery prices are a separate source concept from APMC benchmarks.
+
+| Comparison | Required statistic | Fallback |
+|---|---|---|
+| Export procurement | Raver modal | Same-day Jalgaon modal only when Raver has no data |
+| Local A procurement | Raver modal | Same-day Jalgaon modal only when Raver has no data |
+| Local B procurement | Raver minimum | Same-day Jalgaon minimum only when Raver has no data |
+| Export sale | Raver maximum only | None; comparison unavailable without valid Raver maximum |
+
+These current review requirements are recorded under DL-024 and tested by T-026; the direct export formula remains BR-022.
 
 ## 20. Analytical database design
 
@@ -293,7 +302,7 @@ Keep raw files, cleaned client records, quarantine and identity maps private wit
 
 ## 24. Testing strategy
 
-Implement the planned T-001–T-025 matrix only in the appropriate later phase. Use synthetic fixtures for units, missingness, market selection, rejection, payment and joins; integration tests reconcile all delivered registers and repeated runs. Check SQL totals independently against fixture arithmetic. Review output privacy manually as well as by scan. These implementation tests have not run; this Week 1 task validates documents and hypothetical arithmetic only.
+Implement the planned T-001–T-026 matrix only in the appropriate later phase. Use synthetic fixtures for units, missingness, market selection, rejection, payment and joins; integration tests reconcile all delivered registers and repeated runs. Check SQL totals independently against fixture arithmetic. Review output privacy manually as well as by scan. These implementation tests have not run; this Week 1 task validates documents and hypothetical arithmetic only.
 
 ## 25. CI and reproducibility
 
@@ -321,7 +330,7 @@ Begin locally; choose hosting, access controls, refresh ownership and secrets ha
 | AC-001 | All twelve delivered registers inventoried; every source row has one outcome | Manifest, checksums and T-010/T-024 zero-difference reconciliation; T-025 assumption register |
 | AC-002 | Verified units and validation applied each run; conflicts resolved before affected calculations | Resolved DL-001; confirmed DL-017 encoding; verified denominator and T-001–004, T-008, T-019–021 |
 | AC-003 | Duplicate/test exclusions and joins reconcile without multiplied amounts | Quarantine evidence and T-009, T-013 |
-| AC-004 | Genuine market provenance, ordering and same-day selection; gaps visible | Acquisition manifest and T-005, T-015, T-022, T-023 |
+| AC-004 | Genuine market provenance, ordering and same-day selection; gaps visible | Acquisition manifest and T-005, T-015, T-022, T-023, T-026 |
 | AC-005 | SQL measures match canonical rules and synthetic arithmetic with coverage | T-006/007, T-014, T-016–018 and join controls |
 | AC-006 | Seven proposed sections and verified board format reviewed; report ≤6 pages plus quality note | Team/client review record and presentation checklist |
 | AC-007 | Public outputs contain no personal/client confidential records | T-012 scan and manual review |
@@ -334,7 +343,7 @@ These acceptance criteria are delivery checks, not invented commercial profitabi
 
 | Risk | Consequence | Mitigation / review responsibility proposed |
 |---|---|---|
-| Conflicting rate rules | Incorrect prices | Block affected conversions; Hasibur coordinates DL-001 clarification |
+| Unverified original-BRD thresholds | Incorrect prices | Block affected conversions; Hasibur coordinates original-BRD verification under DL-001 |
 | Missing BRD/registers or keys | Unsupported mappings and joins | Team inspects secure first slice; no invented columns |
 | Missing recovery/expense evidence | Misleading profitability | Coverage, recorded-cost terminology and unavailable complete margins |
 | Ambiguous market varieties or dates | Invalid comparisons | Verified mapping and explicit gaps |
@@ -345,7 +354,7 @@ These acceptance criteria are delivery checks, not invented commercial profitabi
 
 ## 29. Assumptions and dependencies
 
-All provisional design choices are registered under DL-023; direct export formula interpretation is DL-022. DL-002/003 conversion assumptions, DL-004 processing cost, DL-006 missing recovery and DL-011 quarantine have distinct statuses in the log. No additional history, performance threshold, unknown operating cost or confirmed database key is assumed. Original report templates, market mappings, expenses, due dates, secure register access, compatible Python and reviewer availability are dependencies. Existing CLIENT_QUESTIONS contains the rate conflict and additional rejection/benchmark rules; preserve that evidence pending review.
+All provisional design choices are registered under DL-023; direct export formula interpretation is DL-022. DL-002/003 conversion assumptions, DL-004 processing cost, DL-006 missing recovery and DL-011 quarantine have distinct statuses in the log. No additional history, performance threshold, unknown operating cost or confirmed database key is assumed. Original report templates, market mappings, expenses, due dates, secure register access, compatible Python and reviewer availability are dependencies. CLIENT_QUESTIONS Q1 records BRD rate thresholds; preserve that evidence and verify it against the original BRD. DL-024 records channel benchmarks and DL-025 records current team context.
 
 ## 30. Implementation milestones
 
@@ -362,7 +371,7 @@ No later milestone is represented as completed or assigned to a specific teammat
 
 ## 31. Client review and approval
 
-Team and mentor review should precede submission to Prashant Mahajan. Request approval of architecture, calculation boundaries, assumptions, privacy approach and dashboard/report mapping. Resolve DL-001 and verify the rejection percentage denominator; review DL-022, document remaining limitations and record reviewer/date/outcome. Approval is pending. Do not progress beyond the first data slice without recorded design approval (DL-019). No client contact or portal submission is authorised by drafting this document.
+Team and mentor review should precede submission to Prashant Mahajan. Request approval of architecture, calculation boundaries, assumptions, privacy approach and dashboard/report mapping. Verify DL-001 against the original BRD and verify the rejection percentage denominator; review DL-022, document remaining limitations and record reviewer/date/outcome. Approval is pending. Do not progress beyond the first data slice without recorded design approval (DL-019). Client communication and approval records are handled through the agreed team review process.
 
 ## 32. References and related documents
 
@@ -370,7 +379,7 @@ Team and mentor review should precede submission to Prashant Mahajan. Request ap
 - [Business rules](BUSINESS_RULES.md): sole calculation definitions and planned tests.
 - [Existing client questions](CLIENT_QUESTIONS.md): team-recorded 17 December clarifications, preserved unchanged.
 - [Project README](../README.md) and [declared dependencies](../requirements.txt): current starter-kit evidence.
-- User-supplied HarvestIQ Week 1 brief, 18 December 2026: Phase 1 requirements and paraphrased 17 December client instructions; private attachment not copied to repository.
+- Supplied HarvestIQ Week 1 brief, 18 December 2026: Phase 1 requirements and paraphrased 17 December client instructions; private attachment not copied to repository.
 - Public source references in section 18 are acquisition candidates supplied by the brief, not evidence of a completed download.
 
 ## Revision history
@@ -379,3 +388,4 @@ Team and mentor review should precede submission to Prashant Mahajan. Request ap
 |---|---|---|---|
 | 1.1 Draft | 18 December 2026 | Applied all five mandatory client instructions with traceability; isolated procurement fallback from direct export benchmarking | Pending client approval; withheld at 1:28 AM review |
 | 1.2 Draft | 18 December 2026 | Prepared recovered local documentation for publication; added validation matrix, twelve-month controls and table construction sequence | Pending client approval |
+| 1.3 Draft | 18 December 2026 | Updated sourced rate thresholds, channel benchmark hierarchy, private CSV availability and Python 3.13.2 team setup | Pending client approval |
