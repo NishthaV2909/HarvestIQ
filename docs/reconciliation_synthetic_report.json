@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic fixtures only",
+  "client_approval": "pending; withheld in supplied design",
+  "counts": {
+    "source": 5,
+    "unchanged": 2,
+    "corrected": 1,
+    "quarantined": 2,
+    "loaded": 3,
+    "difference": 0
+  }
+}
