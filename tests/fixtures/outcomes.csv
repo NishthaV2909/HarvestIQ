@@ -1,0 +1,6 @@
+record_no,outcome,reasons
+1,unchanged,as_received
+2,corrected,variety_mapped
+3,quarantined,missing_required
+4,quarantined,duplicate
+5,unchanged,as_received

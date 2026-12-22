@@ -1,0 +1,38 @@
+{
+  "register": "R01",
+  "counts": {
+    "source": 5,
+    "unchanged": 2,
+    "corrected": 1,
+    "quarantined": 2,
+    "loaded": 3,
+    "difference": 0
+  },
+  "ledger": [
+    {
+      "record_no": 1,
+      "outcome": "unchanged",
+      "reasons": "as_received"
+    },
+    {
+      "record_no": 2,
+      "outcome": "corrected",
+      "reasons": "variety_mapped"
+    },
+    {
+      "record_no": 3,
+      "outcome": "quarantined",
+      "reasons": "missing_required"
+    },
+    {
+      "record_no": 4,
+      "outcome": "quarantined",
+      "reasons": "duplicate"
+    },
+    {
+      "record_no": 5,
+      "outcome": "unchanged",
+      "reasons": "as_received"
+    }
+  ]
+}
