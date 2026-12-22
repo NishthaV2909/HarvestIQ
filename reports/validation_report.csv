@@ -1,0 +1,217 @@
+source_file,column_name,validation_rule,rows_checked,failed_rows,status
+TVBG_register_2025_12.csv,TXN_NO,Must not be blank or contain only whitespace,347,0,PASS
+TVBG_register_2025_12.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,347,0,PASS
+TVBG_register_2025_12.csv,TYPE,Must not be blank; preserve original transaction labels,347,0,PASS
+TVBG_register_2025_12.csv,PARTY_CODE,Must not contain only whitespace when present,347,0,PASS
+TVBG_register_2025_12.csv,PARTY_NAME,Must not be blank or contain only whitespace,347,0,PASS
+TVBG_register_2025_12.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,347,0,PASS
+TVBG_register_2025_12.csv,VILLAGE,Must not contain only whitespace when present,347,0,PASS
+TVBG_register_2025_12.csv,VARIETY,Must not be blank or contain only whitespace,347,0,PASS
+TVBG_register_2025_12.csv,GRADE,Must not be blank or contain only whitespace,347,0,PASS
+TVBG_register_2025_12.csv,QTY,Must be numeric and greater than zero,347,0,PASS
+TVBG_register_2025_12.csv,UNIT,"Must be one of Qtl, Kg, Cartons",347,0,PASS
+TVBG_register_2025_12.csv,RATE,Must be numeric and greater than zero,347,0,PASS
+TVBG_register_2025_12.csv,AMOUNT,Must be numeric and non-negative,347,0,PASS
+TVBG_register_2025_12.csv,MARKET,Must not contain only whitespace when present,347,0,PASS
+TVBG_register_2025_12.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,347,0,PASS
+TVBG_register_2025_12.csv,REMARKS,Optional descriptive text; blank values are allowed,347,0,PASS
+TVBG_register_2025_12.csv,REJECT_KG,Must be numeric or a percentage value when present,347,0,PASS
+TVBG_register_2025_12.csv,CONTAINER,Must not contain only whitespace when present,347,0,PASS
+TVBG_register_2026_01.csv,TXN_NO,Must not be blank or contain only whitespace,383,0,PASS
+TVBG_register_2026_01.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,383,0,PASS
+TVBG_register_2026_01.csv,TYPE,Must not be blank; preserve original transaction labels,383,0,PASS
+TVBG_register_2026_01.csv,PARTY_CODE,Must not contain only whitespace when present,383,0,PASS
+TVBG_register_2026_01.csv,PARTY_NAME,Must not be blank or contain only whitespace,383,0,PASS
+TVBG_register_2026_01.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,383,0,PASS
+TVBG_register_2026_01.csv,VILLAGE,Must not contain only whitespace when present,383,0,PASS
+TVBG_register_2026_01.csv,VARIETY,Must not be blank or contain only whitespace,383,0,PASS
+TVBG_register_2026_01.csv,GRADE,Must not be blank or contain only whitespace,383,0,PASS
+TVBG_register_2026_01.csv,QTY,Must be numeric and greater than zero,383,0,PASS
+TVBG_register_2026_01.csv,UNIT,"Must be one of Qtl, Kg, Cartons",383,0,PASS
+TVBG_register_2026_01.csv,RATE,Must be numeric and greater than zero,383,0,PASS
+TVBG_register_2026_01.csv,AMOUNT,Must be numeric and non-negative,383,0,PASS
+TVBG_register_2026_01.csv,MARKET,Must not contain only whitespace when present,383,0,PASS
+TVBG_register_2026_01.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,383,0,PASS
+TVBG_register_2026_01.csv,REMARKS,Optional descriptive text; blank values are allowed,383,0,PASS
+TVBG_register_2026_01.csv,REJECT_KG,Must be numeric or a percentage value when present,383,0,PASS
+TVBG_register_2026_01.csv,CONTAINER,Must not contain only whitespace when present,383,0,PASS
+TVBG_register_2026_02.csv,TXN_NO,Must not be blank or contain only whitespace,328,0,PASS
+TVBG_register_2026_02.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,328,0,PASS
+TVBG_register_2026_02.csv,TYPE,Must not be blank; preserve original transaction labels,328,0,PASS
+TVBG_register_2026_02.csv,PARTY_CODE,Must not contain only whitespace when present,328,0,PASS
+TVBG_register_2026_02.csv,PARTY_NAME,Must not be blank or contain only whitespace,328,0,PASS
+TVBG_register_2026_02.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,328,0,PASS
+TVBG_register_2026_02.csv,VILLAGE,Must not contain only whitespace when present,328,0,PASS
+TVBG_register_2026_02.csv,VARIETY,Must not be blank or contain only whitespace,328,0,PASS
+TVBG_register_2026_02.csv,GRADE,Must not be blank or contain only whitespace,328,0,PASS
+TVBG_register_2026_02.csv,QTY,Must be numeric and greater than zero,328,0,PASS
+TVBG_register_2026_02.csv,UNIT,"Must be one of Qtl, Kg, Cartons",328,0,PASS
+TVBG_register_2026_02.csv,RATE,Must be numeric and greater than zero,328,0,PASS
+TVBG_register_2026_02.csv,AMOUNT,Must be numeric and non-negative,328,0,PASS
+TVBG_register_2026_02.csv,MARKET,Must not contain only whitespace when present,328,0,PASS
+TVBG_register_2026_02.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,328,0,PASS
+TVBG_register_2026_02.csv,REMARKS,Optional descriptive text; blank values are allowed,328,0,PASS
+TVBG_register_2026_02.csv,REJECT_KG,Must be numeric or a percentage value when present,328,0,PASS
+TVBG_register_2026_02.csv,CONTAINER,Must not contain only whitespace when present,328,0,PASS
+TVBG_register_2026_03.csv,TXN_NO,Must not be blank or contain only whitespace,263,0,PASS
+TVBG_register_2026_03.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,263,0,PASS
+TVBG_register_2026_03.csv,TYPE,Must not be blank; preserve original transaction labels,263,0,PASS
+TVBG_register_2026_03.csv,PARTY_CODE,Must not contain only whitespace when present,263,0,PASS
+TVBG_register_2026_03.csv,PARTY_NAME,Must not be blank or contain only whitespace,263,0,PASS
+TVBG_register_2026_03.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,263,0,PASS
+TVBG_register_2026_03.csv,VILLAGE,Must not contain only whitespace when present,263,0,PASS
+TVBG_register_2026_03.csv,VARIETY,Must not be blank or contain only whitespace,263,0,PASS
+TVBG_register_2026_03.csv,GRADE,Must not be blank or contain only whitespace,263,0,PASS
+TVBG_register_2026_03.csv,QTY,Must be numeric and greater than zero,263,0,PASS
+TVBG_register_2026_03.csv,UNIT,"Must be one of Qtl, Kg, Cartons",263,0,PASS
+TVBG_register_2026_03.csv,RATE,Must be numeric and greater than zero,263,0,PASS
+TVBG_register_2026_03.csv,AMOUNT,Must be numeric and non-negative,263,0,PASS
+TVBG_register_2026_03.csv,MARKET,Must not contain only whitespace when present,263,0,PASS
+TVBG_register_2026_03.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,263,0,PASS
+TVBG_register_2026_03.csv,REMARKS,Optional descriptive text; blank values are allowed,263,0,PASS
+TVBG_register_2026_03.csv,REJECT_KG,Must be numeric or a percentage value when present,263,0,PASS
+TVBG_register_2026_03.csv,CONTAINER,Must not contain only whitespace when present,263,0,PASS
+TVBG_register_2026_04.csv,TXN_NO,Must not be blank or contain only whitespace,238,0,PASS
+TVBG_register_2026_04.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,238,0,PASS
+TVBG_register_2026_04.csv,TYPE,Must not be blank; preserve original transaction labels,238,0,PASS
+TVBG_register_2026_04.csv,PARTY_CODE,Must not contain only whitespace when present,238,0,PASS
+TVBG_register_2026_04.csv,PARTY_NAME,Must not be blank or contain only whitespace,238,0,PASS
+TVBG_register_2026_04.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,238,0,PASS
+TVBG_register_2026_04.csv,VILLAGE,Must not contain only whitespace when present,238,0,PASS
+TVBG_register_2026_04.csv,VARIETY,Must not be blank or contain only whitespace,238,0,PASS
+TVBG_register_2026_04.csv,GRADE,Must not be blank or contain only whitespace,238,0,PASS
+TVBG_register_2026_04.csv,QTY,Must be numeric and greater than zero,238,0,PASS
+TVBG_register_2026_04.csv,UNIT,"Must be one of Qtl, Kg, Cartons",238,0,PASS
+TVBG_register_2026_04.csv,RATE,Must be numeric and greater than zero,238,0,PASS
+TVBG_register_2026_04.csv,AMOUNT,Must be numeric and non-negative,238,0,PASS
+TVBG_register_2026_04.csv,MARKET,Must not contain only whitespace when present,238,0,PASS
+TVBG_register_2026_04.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,238,0,PASS
+TVBG_register_2026_04.csv,REMARKS,Optional descriptive text; blank values are allowed,238,0,PASS
+TVBG_register_2026_04.csv,REJECT_KG,Must be numeric or a percentage value when present,238,0,PASS
+TVBG_register_2026_04.csv,CONTAINER,Must not contain only whitespace when present,238,0,PASS
+TVBG_register_2026_05.csv,TXN_NO,Must not be blank or contain only whitespace,231,0,PASS
+TVBG_register_2026_05.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,231,0,PASS
+TVBG_register_2026_05.csv,TYPE,Must not be blank; preserve original transaction labels,231,0,PASS
+TVBG_register_2026_05.csv,PARTY_CODE,Must not contain only whitespace when present,231,0,PASS
+TVBG_register_2026_05.csv,PARTY_NAME,Must not be blank or contain only whitespace,231,0,PASS
+TVBG_register_2026_05.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,231,0,PASS
+TVBG_register_2026_05.csv,VILLAGE,Must not contain only whitespace when present,231,0,PASS
+TVBG_register_2026_05.csv,VARIETY,Must not be blank or contain only whitespace,231,0,PASS
+TVBG_register_2026_05.csv,GRADE,Must not be blank or contain only whitespace,231,0,PASS
+TVBG_register_2026_05.csv,QTY,Must be numeric and greater than zero,231,0,PASS
+TVBG_register_2026_05.csv,UNIT,"Must be one of Qtl, Kg, Cartons",231,0,PASS
+TVBG_register_2026_05.csv,RATE,Must be numeric and greater than zero,231,0,PASS
+TVBG_register_2026_05.csv,AMOUNT,Must be numeric and non-negative,231,0,PASS
+TVBG_register_2026_05.csv,MARKET,Must not contain only whitespace when present,231,0,PASS
+TVBG_register_2026_05.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,231,0,PASS
+TVBG_register_2026_05.csv,REMARKS,Optional descriptive text; blank values are allowed,231,0,PASS
+TVBG_register_2026_05.csv,REJECT_KG,Must be numeric or a percentage value when present,231,0,PASS
+TVBG_register_2026_05.csv,CONTAINER,Must not contain only whitespace when present,231,0,PASS
+TVBG_register_2026_06.csv,TXN_NO,Must not be blank or contain only whitespace,206,0,PASS
+TVBG_register_2026_06.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,206,0,PASS
+TVBG_register_2026_06.csv,TYPE,Must not be blank; preserve original transaction labels,206,0,PASS
+TVBG_register_2026_06.csv,PARTY_CODE,Must not contain only whitespace when present,206,0,PASS
+TVBG_register_2026_06.csv,PARTY_NAME,Must not be blank or contain only whitespace,206,0,PASS
+TVBG_register_2026_06.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,206,0,PASS
+TVBG_register_2026_06.csv,VILLAGE,Must not contain only whitespace when present,206,0,PASS
+TVBG_register_2026_06.csv,VARIETY,Must not be blank or contain only whitespace,206,0,PASS
+TVBG_register_2026_06.csv,GRADE,Must not be blank or contain only whitespace,206,0,PASS
+TVBG_register_2026_06.csv,QTY,Must be numeric and greater than zero,206,0,PASS
+TVBG_register_2026_06.csv,UNIT,"Must be one of Qtl, Kg, Cartons",206,0,PASS
+TVBG_register_2026_06.csv,RATE,Must be numeric and greater than zero,206,0,PASS
+TVBG_register_2026_06.csv,AMOUNT,Must be numeric and non-negative,206,0,PASS
+TVBG_register_2026_06.csv,MARKET,Must not contain only whitespace when present,206,0,PASS
+TVBG_register_2026_06.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,206,0,PASS
+TVBG_register_2026_06.csv,REMARKS,Optional descriptive text; blank values are allowed,206,0,PASS
+TVBG_register_2026_06.csv,REJECT_KG,Must be numeric or a percentage value when present,206,0,PASS
+TVBG_register_2026_06.csv,CONTAINER,Must not contain only whitespace when present,206,0,PASS
+TVBG_register_2026_07.csv,TXN_NO,Must not be blank or contain only whitespace,278,0,PASS
+TVBG_register_2026_07.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,278,0,PASS
+TVBG_register_2026_07.csv,TYPE,Must not be blank; preserve original transaction labels,278,0,PASS
+TVBG_register_2026_07.csv,PARTY_CODE,Must not contain only whitespace when present,278,0,PASS
+TVBG_register_2026_07.csv,PARTY_NAME,Must not be blank or contain only whitespace,278,0,PASS
+TVBG_register_2026_07.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,278,0,PASS
+TVBG_register_2026_07.csv,VILLAGE,Must not contain only whitespace when present,278,0,PASS
+TVBG_register_2026_07.csv,VARIETY,Must not be blank or contain only whitespace,278,0,PASS
+TVBG_register_2026_07.csv,GRADE,Must not be blank or contain only whitespace,278,0,PASS
+TVBG_register_2026_07.csv,QTY,Must be numeric and greater than zero,278,0,PASS
+TVBG_register_2026_07.csv,UNIT,"Must be one of Qtl, Kg, Cartons",278,0,PASS
+TVBG_register_2026_07.csv,RATE,Must be numeric and greater than zero,278,0,PASS
+TVBG_register_2026_07.csv,AMOUNT,Must be numeric and non-negative,278,0,PASS
+TVBG_register_2026_07.csv,MARKET,Must not contain only whitespace when present,278,0,PASS
+TVBG_register_2026_07.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,278,0,PASS
+TVBG_register_2026_07.csv,REMARKS,Optional descriptive text; blank values are allowed,278,0,PASS
+TVBG_register_2026_07.csv,REJECT_KG,Must be numeric or a percentage value when present,278,0,PASS
+TVBG_register_2026_07.csv,CONTAINER,Must not contain only whitespace when present,278,0,PASS
+TVBG_register_2026_08.csv,TXN_NO,Must not be blank or contain only whitespace,317,0,PASS
+TVBG_register_2026_08.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,317,0,PASS
+TVBG_register_2026_08.csv,TYPE,Must not be blank; preserve original transaction labels,317,0,PASS
+TVBG_register_2026_08.csv,PARTY_CODE,Must not contain only whitespace when present,317,0,PASS
+TVBG_register_2026_08.csv,PARTY_NAME,Must not be blank or contain only whitespace,317,0,PASS
+TVBG_register_2026_08.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,317,0,PASS
+TVBG_register_2026_08.csv,VILLAGE,Must not contain only whitespace when present,317,0,PASS
+TVBG_register_2026_08.csv,VARIETY,Must not be blank or contain only whitespace,317,0,PASS
+TVBG_register_2026_08.csv,GRADE,Must not be blank or contain only whitespace,317,0,PASS
+TVBG_register_2026_08.csv,QTY,Must be numeric and greater than zero,317,0,PASS
+TVBG_register_2026_08.csv,UNIT,"Must be one of Qtl, Kg, Cartons",317,0,PASS
+TVBG_register_2026_08.csv,RATE,Must be numeric and greater than zero,317,0,PASS
+TVBG_register_2026_08.csv,AMOUNT,Must be numeric and non-negative,317,0,PASS
+TVBG_register_2026_08.csv,MARKET,Must not contain only whitespace when present,317,0,PASS
+TVBG_register_2026_08.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,317,0,PASS
+TVBG_register_2026_08.csv,REMARKS,Optional descriptive text; blank values are allowed,317,0,PASS
+TVBG_register_2026_08.csv,REJECT_KG,Must be numeric or a percentage value when present,317,0,PASS
+TVBG_register_2026_08.csv,CONTAINER,Must not contain only whitespace when present,317,0,PASS
+TVBG_register_2026_09.csv,TXN_NO,Must not be blank or contain only whitespace,353,0,PASS
+TVBG_register_2026_09.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,353,0,PASS
+TVBG_register_2026_09.csv,TYPE,Must not be blank; preserve original transaction labels,353,0,PASS
+TVBG_register_2026_09.csv,PARTY_CODE,Must not contain only whitespace when present,353,0,PASS
+TVBG_register_2026_09.csv,PARTY_NAME,Must not be blank or contain only whitespace,353,0,PASS
+TVBG_register_2026_09.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,353,0,PASS
+TVBG_register_2026_09.csv,VILLAGE,Must not contain only whitespace when present,353,0,PASS
+TVBG_register_2026_09.csv,VARIETY,Must not be blank or contain only whitespace,353,0,PASS
+TVBG_register_2026_09.csv,GRADE,Must not be blank or contain only whitespace,353,0,PASS
+TVBG_register_2026_09.csv,QTY,Must be numeric and greater than zero,353,0,PASS
+TVBG_register_2026_09.csv,UNIT,"Must be one of Qtl, Kg, Cartons",353,0,PASS
+TVBG_register_2026_09.csv,RATE,Must be numeric and greater than zero,353,0,PASS
+TVBG_register_2026_09.csv,AMOUNT,Must be numeric and non-negative,353,0,PASS
+TVBG_register_2026_09.csv,MARKET,Must not contain only whitespace when present,353,0,PASS
+TVBG_register_2026_09.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,353,0,PASS
+TVBG_register_2026_09.csv,REMARKS,Optional descriptive text; blank values are allowed,353,0,PASS
+TVBG_register_2026_09.csv,REJECT_KG,Must be numeric or a percentage value when present,353,0,PASS
+TVBG_register_2026_09.csv,CONTAINER,Must not contain only whitespace when present,353,0,PASS
+TVBG_register_2026_10.csv,TXN_NO,Must not be blank or contain only whitespace,370,0,PASS
+TVBG_register_2026_10.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,370,0,PASS
+TVBG_register_2026_10.csv,TYPE,Must not be blank; preserve original transaction labels,370,0,PASS
+TVBG_register_2026_10.csv,PARTY_CODE,Must not contain only whitespace when present,370,0,PASS
+TVBG_register_2026_10.csv,PARTY_NAME,Must not be blank or contain only whitespace,370,0,PASS
+TVBG_register_2026_10.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,370,0,PASS
+TVBG_register_2026_10.csv,VILLAGE,Must not contain only whitespace when present,370,0,PASS
+TVBG_register_2026_10.csv,VARIETY,Must not be blank or contain only whitespace,370,0,PASS
+TVBG_register_2026_10.csv,GRADE,Must not be blank or contain only whitespace,370,0,PASS
+TVBG_register_2026_10.csv,QTY,Must be numeric and greater than zero,370,0,PASS
+TVBG_register_2026_10.csv,UNIT,"Must be one of Qtl, Kg, Cartons",370,0,PASS
+TVBG_register_2026_10.csv,RATE,Must be numeric and greater than zero,370,0,PASS
+TVBG_register_2026_10.csv,AMOUNT,Must be numeric and non-negative,370,0,PASS
+TVBG_register_2026_10.csv,MARKET,Must not contain only whitespace when present,370,0,PASS
+TVBG_register_2026_10.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,370,0,PASS
+TVBG_register_2026_10.csv,REMARKS,Optional descriptive text; blank values are allowed,370,0,PASS
+TVBG_register_2026_10.csv,REJECT_KG,Must be numeric or a percentage value when present,370,0,PASS
+TVBG_register_2026_10.csv,CONTAINER,Must not contain only whitespace when present,370,0,PASS
+TVBG_register_2026_11.csv,TXN_NO,Must not be blank or contain only whitespace,377,0,PASS
+TVBG_register_2026_11.csv,TXN_DATE,Must be a valid date within the source period 2025-12-01 to 2026-11-30,377,0,PASS
+TVBG_register_2026_11.csv,TYPE,Must not be blank; preserve original transaction labels,377,0,PASS
+TVBG_register_2026_11.csv,PARTY_CODE,Must not contain only whitespace when present,377,0,PASS
+TVBG_register_2026_11.csv,PARTY_NAME,Must not be blank or contain only whitespace,377,0,PASS
+TVBG_register_2026_11.csv,MOBILE,Must not contain only whitespace when present; no strict phone format enforcement,377,0,PASS
+TVBG_register_2026_11.csv,VILLAGE,Must not contain only whitespace when present,377,0,PASS
+TVBG_register_2026_11.csv,VARIETY,Must not be blank or contain only whitespace,377,0,PASS
+TVBG_register_2026_11.csv,GRADE,Must not be blank or contain only whitespace,377,0,PASS
+TVBG_register_2026_11.csv,QTY,Must be numeric and greater than zero,377,0,PASS
+TVBG_register_2026_11.csv,UNIT,"Must be one of Qtl, Kg, Cartons",377,0,PASS
+TVBG_register_2026_11.csv,RATE,Must be numeric and greater than zero,377,0,PASS
+TVBG_register_2026_11.csv,AMOUNT,Must be numeric and non-negative,377,0,PASS
+TVBG_register_2026_11.csv,MARKET,Must not contain only whitespace when present,377,0,PASS
+TVBG_register_2026_11.csv,PAY_DATE,Must be a valid date when present; blank values are allowed,377,0,PASS
+TVBG_register_2026_11.csv,REMARKS,Optional descriptive text; blank values are allowed,377,0,PASS
+TVBG_register_2026_11.csv,REJECT_KG,Must be numeric or a percentage value when present,377,0,PASS
+TVBG_register_2026_11.csv,CONTAINER,Must not contain only whitespace when present,377,0,PASS

@@ -1,0 +1,19 @@
+column_name,validation_rule,missing_allowed
+TXN_NO,"Must not be blank or contain only whitespace",NO
+TXN_DATE,"Must be a valid date within the source period 2025-12-01 to 2026-11-30",NO
+TYPE,"Must not be blank; preserve original transaction labels",NO
+PARTY_CODE,"Must not contain only whitespace when present",YES
+PARTY_NAME,"Must not be blank or contain only whitespace",NO
+MOBILE,"Must not contain only whitespace when present; no strict phone format enforcement",YES
+VILLAGE,"Must not contain only whitespace when present",YES
+VARIETY,"Must not be blank or contain only whitespace",NO
+GRADE,"Must not be blank or contain only whitespace",NO
+QTY,"Must be numeric and greater than zero",NO
+UNIT,"Must be one of Qtl, Kg, Cartons",NO
+RATE,"Must be numeric and greater than zero",NO
+AMOUNT,"Must be numeric and non-negative",NO
+MARKET,"Must not contain only whitespace when present",YES
+PAY_DATE,"Must be a valid date when present; blank values are allowed",YES
+REMARKS,"Optional descriptive text; blank values are allowed",YES
+REJECT_KG,"Must be numeric or a percentage value when present",YES
+CONTAINER,"Must not contain only whitespace when present",YES

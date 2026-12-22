@@ -1,0 +1,17 @@
+source_file,source_row_number,matched_columns,reason
+TVBG_register_2025_12.csv,42,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_01.csv,11,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_01.csv,115,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_02.csv,170,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_04.csv,127,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_06.csv,11,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_06.csv,46,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_06.csv,47,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_08.csv,190,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_08.csv,221,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_09.csv,328,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_10.csv,162,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_10.csv,257,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_10.csv,275,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_11.csv,10,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
+TVBG_register_2026_11.csv,143,PARTY_NAME,Explicit TEST or test entry indicator found; requires review
