@@ -49,6 +49,8 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 | DL-024 | Channel-specific procurement benchmark | Confirmed in current review |
 | DL-025 | Team data and development setup | Reported team context |
 | DL-026 | Missing export Raver maximum | Team-proposed assumption |
+| DL-027 | Primary bought-kg export reporting | Client confirmation reported in Task 3 brief |
+| DL-028 | Week 3 analytical adapter review slice | Implementation assumption; production review pending |
 
 ## Detailed decisions
 
@@ -385,3 +387,45 @@ Revision 1.2 preserves the populated local documentation from commits 64e393b an
 - **Implementation impact:** BR-022, T-023; independent from procurement fallback under DL-008 and financial salvage under DL-005/006.
 - **Acceptance:** Missing/invalid Raver maximum yields unavailable even when Jalgaon has data.
 - **Outstanding review:** Client review of this proposed missing-data treatment; design approval remains pending.
+
+## Week 3 addendum — recorded 30 December 2026
+
+### DL-027 — Primary export reporting agreement
+
+- **Evidence/status:** Task 3 brief reports Prashant Mahajan's final confirmation,
+  22 December 2026, 12:53 AM. Original correspondence not independently available.
+- **Treatment:** Per kilogram bought is primary; carton value is clearly secondary.
+  Raver maximum pre-rejection comparison is unchanged. BR-023 records this scope.
+- **Acceptance:** Synthetic tests separately verify bought versus accepted kg
+  denominators and quantity-weighted aggregation. No approval of overall design
+  or proposed AGM member-wise annual reporting follows from this agreement.
+
+### DL-028 — Explicit adapter and financial review-slice assumptions
+
+- **Status:** Implementation choices for the user-authorised Task 3 synthetic slice,
+  pending source/interface and client review for production.
+- **Evidence:** Current checkout defines 18 raw VARCHAR columns but no validated
+  analytical export or market schema. No real registers/market files were available.
+- **Treatment:** Use an allowlisted JSON/Parquet adapter contract with source manifest
+  identities, coded farmers, reviewed activity/channel mappings and a G-9-only
+  comparable variety/grade slice. Opaque duplicate classes derive from upstream full
+  raw-row assessment, not repeated transaction IDs. Ambiguous groups are all held
+  pending review. Input shapes and unknown categories reject the build explicitly.
+- **Financial assumptions:** Unique, disjoint lot allocations; gross equals accepted
+  plus rejected (no unexplained other disposition). Processed quantity independently
+  verified. Primary numerator is accepted export revenue excluding salvage;
+  secondary carton denominator is accepted kg /13. These numerator/carton-display
+  interpretations require original-template review; only the primary bought-kg
+  denominator and secondary status are reported client-confirmed under DL-027.
+  Estimated recovery is used only where not already recorded as actual local sales.
+  Actual or partial recovery links require another approved adapter; withhold
+  estimate/margin rather than double count. Missing costs are not zero.
+- **Technical choices:** Transactional atomic snapshot, canonical SQL macros/views,
+  explicit relationship/readback checks, DECIMAL(24,8) input casts and DuckDB DOUBLE
+  division. Financial precision approval remains outstanding; this is no accounting
+  ledger. Unpaid ageing is unavailable without verified status and allocations.
+- **Acceptance/gates:** Synthetic coverage in tests/test_analytical_tables.py and
+  [handoff](WEEK3_ANALYTICAL_TABLES.md). Private schema/identity/lot/grade/payment
+  inspection, genuine market provenance, original-BRD thresholds, Python 3.13.2
+  verification and design/first-slice approval remain required. No real-data or
+  full Task 3 acceptance and no new AGM scope approval are implied.

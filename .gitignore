@@ -234,3 +234,10 @@ logs/
 # Environment variables
 .env.*
 !.env.example
+
+# Week 3 analytical snapshots and reviewed private adapter exports
+*.duckdb
+*.duckdb.wal
+.analytics-*/
+data/analytics/
+data/validated/
