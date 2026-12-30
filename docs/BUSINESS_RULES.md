@@ -122,3 +122,30 @@ Twelve monthly CSV registers are available to the team locally, according to the
 | 1.2 Draft | 18 December 2026 | Preserved complete recovered rule specification for publication; no business formula changes | Pending client approval |
 | 1.3 Draft | 18 December 2026 | Recorded BRD thresholds with source limitation; channel-specific procurement statistics; current team context | Pending client approval |
 | 1.4 Draft | 18 December 2026 | Applied 3:27 PM client instructions: pre-rejection original-rate comparison, confirmed gross-lot denominator and complete audit fields | Pending client approval |
+
+## Week 3 reporting addendum — 30 December 2026
+
+### BR-023 — Export reporting denominator (DL-027)
+
+The Task 3 brief records Prashant Mahajan's final confirmation of 22 December
+2026, 12:53 AM: primary export reporting remains per kilogram bought; export
+value per carton is a clearly labelled secondary view. This evidence is supplied
+by the contributor's task brief; the original correspondence/template is not
+independently available in this checkout. It does not imply overall design approval
+or approval of a member-wise yearly AGM statement.
+
+For the implemented review slice, primary export value per kg bought = accepted
+export revenue / verified bought kg, with salvage separate. Never substitute
+accepted/sold kg for bought kg. Sum revenue and its matched bought denominator
+before division. Missing/nonpositive bought kg yields NULL. The secondary standard
+carton sold measure uses accepted export revenue / (accepted kg /13). Its exact
+Board-template mapping and the choice to exclude salvage from the primary export
+revenue numerator are explicit review-slice interpretations under DL-028; no
+independent original-BRD verification is claimed. Raver maximum original-rate
+comparison under BR-022 remains unchanged and precedes rejection and realisation.
+
+The synthetic-tested SQL implementation, coverage, field dependencies and remaining
+gates are documented in [WEEK3_ANALYTICAL_TABLES](WEEK3_ANALYTICAL_TABLES.md) and
+[ANALYTICAL_MEASURES](ANALYTICAL_MEASURES.md). Earlier Week 1 statements describe
+that historical documentation contribution; this addendum does not certify
+production data or supersede unresolved original-BRD/approval requirements.

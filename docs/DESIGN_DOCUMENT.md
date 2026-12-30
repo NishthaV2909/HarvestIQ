@@ -392,3 +392,23 @@ Team and mentor review should precede submission to Prashant Mahajan. Request ap
 | 1.2 Draft | 18 December 2026 | Prepared recovered local documentation for publication; added validation matrix, twelve-month controls and table construction sequence | Pending client approval |
 | 1.3 Draft | 18 December 2026 | Updated sourced rate thresholds, channel benchmark hierarchy, private CSV availability and Python 3.13.2 team setup | Pending client approval |
 | 1.4 Draft | 18 December 2026 | Applied 3:27 PM client clarification: original-rate comparison before rejection, gross-lot denominator and explicit row audit fields | Pending client approval |
+
+## Week 3 implementation addendum — 30 December 2026
+
+The user-authorised Task 3 review slice now supplies documented DuckDB SQL,
+transaction/market facts, coded dimensions, canonical measure views, exclusive
+quality outcomes and atomic snapshot builds. The historical Week 1 proposals above
+remain the design context. See [Week 3 implementation](WEEK3_ANALYTICAL_TABLES.md),
+[data dictionary](ANALYTICAL_DATA_DICTIONARY.md) and
+[canonical measures](ANALYTICAL_MEASURES.md) for actual supported schema and limits.
+No private-register adapter, genuine market acquisition or real-data acceptance is
+claimed. Existing teammate modules remain unchanged.
+
+DL-027/BR-023 record the Task 3 brief's reported 22 December, 12:53 AM export
+reporting confirmation: bought-kg primary, carton secondary, original-rate Raver
+maximum comparison unchanged before rejection. DL-028 records the adapter,
+allocation and numerator/carton-display review assumptions. Costs use verified
+processed kg; payment delay needs actual contractual due dates. The proposed
+member-wise AGM statement remains unapproved and unimplemented. Overall client
+design and first-slice approval, original BRD and private field mappings remain
+outstanding dependencies; synthetic testing does not remove those gates.
