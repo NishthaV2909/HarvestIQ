@@ -28,6 +28,10 @@ A Banana price dataset was downloaded from data.gov.in and preserved in:
 
 `data/market_raw/data_gov_in_banana_2025-12_to_2026-11.csv`
 
+**Source URL:** https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity
+
+**Download date:** 30 December 2026 (based on file metadata and recollection; exact download time not independently verified).
+
 **Verified dataset summary:**
 
 | Attribute                          |                            Finding |
@@ -79,7 +83,7 @@ These missing-date counts represent calendar dates without a record in the downl
 
 The verification checks found:
 
-- No invalid arrival dates.
+- No invalid dates in the downloaded market-price records.
 - No records outside the required period.
 - No duplicate market-date combinations.
 - 216 distinct calendar dates represented across the full dataset.
@@ -113,7 +117,22 @@ This clarification does not authorise inventing missing market prices or arrival
 - Do not treat unverified Yawal market labels as Raver or Jalgaon observations.
 - Distinguish missing calendar dates from confirmed missing trading-day records.
 
-## 5. Current Limitations
+## 5. Public File Integrity Verification
+
+The original downloaded CSV was checked using the SHA-256 hashing algorithm.
+
+| Verification                 | SHA-256                                                            |
+| ---------------------------- | ------------------------------------------------------------------ |
+| Initial raw-file checksum    | `70FAFDE0834D026F105D2418305209B7C595501683CB88B9AFE53432473F0349` |
+| Subsequent raw-file checksum | `70FAFDE0834D026F105D2418305209B7C595501683CB88B9AFE53432473F0349` |
+
+**Result:** Both checksums match. No modification to the original raw CSV was detected between the two verification points.
+
+The raw file remains preserved in `data/market_raw/`. Coverage analysis was performed using code without manually editing the downloaded CSV.
+
+A separate before-and-after cleaning checksum comparison has not been claimed because no distinct cleaned public CSV has been identified.
+
+## 6. Current Limitations
 
 - The downloaded data.gov.in CSV contains no APMC Raver records.
 - Only 20 records are labelled Jalgaon APMC.
@@ -127,7 +146,7 @@ This clarification does not authorise inventing missing market prices or arrival
 
 No missing prices or arrivals have been fabricated or silently substituted.
 
-## 6. Pending Work
+## 7. Pending Work
 
 1. Verify the three Yawal market-name variants and determine whether any can be mapped to an approved market.
 2. Confirm which downloaded observations, if any, can legitimately be used for the required market benchmarks.
@@ -139,7 +158,7 @@ No missing prices or arrivals have been fabricated or silently substituted.
 8. Ensure that all market-data selection and fallback rules follow the client's confirmed business instructions.
 9. Preserve the generated coverage reports as supporting evidence for the data-coverage assessment.
 
-## 7. Status
+## 8. Status
 
 **In progress – public data downloaded, inspected and coverage-checked.**
 
