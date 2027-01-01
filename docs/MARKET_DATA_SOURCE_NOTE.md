@@ -119,18 +119,18 @@ This clarification does not authorise inventing missing market prices or arrival
 
 ## 5. Public File Integrity Verification
 
-The original downloaded CSV was checked using the SHA-256 hashing algorithm.
+The original downloaded CSV was checked using the SHA-256 hashing algorithm immediately before and after executing `market_coverage.py`.
 
-| Verification                 | SHA-256                                                            |
-| ---------------------------- | ------------------------------------------------------------------ |
-| Initial raw-file checksum    | `70FAFDE0834D026F105D2418305209B7C595501683CB88B9AFE53432473F0349` |
-| Subsequent raw-file checksum | `70FAFDE0834D026F105D2418305209B7C595501683CB88B9AFE53432473F0349` |
+| Verification                              | SHA-256                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------ |
+| Before cleaning/analysis script execution | `70FAFDE0834D026F105D2418305209B7C595501683CB88B9AFE53432473F0349` |
+| After cleaning/analysis script execution  | `70FAFDE0834D026F105D2418305209B7C595501683CB88B9AFE53432473F0349` |
 
-**Result:** Both checksums match. No modification to the original raw CSV was detected between the two verification points.
+**Result:** Both checksums match. The original public CSV remained unchanged during script execution.
 
-The raw file remains preserved in `data/market_raw/`. Coverage analysis was performed using code without manually editing the downloaded CSV.
+The script converts dates and excludes invalid dates in memory. It does not manually edit or overwrite the original raw CSV. Coverage reports are generated separately in the `reports/` directory.
 
-A separate before-and-after cleaning checksum comparison has not been claimed because no distinct cleaned public CSV has been identified.
+No separate cleaned public CSV was generated.
 
 ## 6. Current Limitations
 
