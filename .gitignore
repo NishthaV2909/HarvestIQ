@@ -226,6 +226,7 @@ __marimo__/
 data/raw/
 data/clean/
 data/processed/
+data/market_raw/
 
 # Project logs
 logs/

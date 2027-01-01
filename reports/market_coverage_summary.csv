@@ -1,0 +1,5 @@
+market_label,records,distinct_dates,first_date,last_date,missing_calendar_dates
+APMC  Yawal,83,83,2026-08-01,2026-11-30,282
+APMC Yawal,112,112,2026-05-01,2026-09-02,253
+Jalgaon APMC,20,20,2025-12-01,2026-01-13,345
+Yawal APMC,84,84,2025-12-01,2026-06-24,281

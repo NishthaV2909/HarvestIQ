@@ -21,36 +21,36 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 
 ## Decision summary
 
-| ID | Title | Status |
-|---|---|---|
-| DL-001 | Recorded BRD rate interpretation | Pending clarification |
-| DL-002 | Carton conversion | Team-proposed assumption |
-| DL-003 | Quintal conversion | Team-proposed assumption |
-| DL-004 | Packhouse applicability | Client-directed assumption |
-| DL-005 | Export rejection recovery | Project requirement |
-| DL-006 | Missing Local B price | Team-proposed assumption |
-| DL-007 | Primary benchmark | Client confirmed |
-| DL-008 | Same-day fallback | Client confirmed |
-| DL-009 | Both benchmarks missing | Team-proposed assumption |
-| DL-010 | Permitted expenses | Client confirmed |
-| DL-011 | Unresolved transaction quarantine | Client-directed assumption |
-| DL-012 | Historical limitation | Client confirmed |
-| DL-013 | Duplicate and test records | Project requirement |
-| DL-014 | Farmer identity protection | Project requirement |
-| DL-015 | Ambiguous market varieties | Team-proposed assumption |
-| DL-016 | Profitability terminology | Team-proposed assumption |
-| DL-017 | Rejection encoding and gross-lot denominator | Client instruction and client-confirmed assumption |
-| DL-018 | Export benchmark statistic | Client confirmed |
-| DL-019 | Design review gate | Project requirement |
-| DL-020 | Variety cleaning | Client confirmed |
-| DL-021 | Complete reconciliation and assumption register | Client confirmed |
-| DL-022 | Direct export variance formula | Team-proposed assumption |
-| DL-023 | Provisional architecture and mappings | Team-proposed assumption |
-| DL-024 | Channel-specific procurement benchmark | Confirmed in current review |
-| DL-025 | Team data and development setup | Reported team context |
-| DL-026 | Missing export Raver maximum | Team-proposed assumption |
-| DL-027 | Primary bought-kg export reporting | Client confirmation reported in Task 3 brief |
-| DL-028 | Week 3 analytical adapter review slice | Implementation assumption; production review pending |
+| ID     | Title                                           | Status                                               |
+| ------ | ----------------------------------------------- | ---------------------------------------------------- |
+| DL-001 | Recorded BRD rate interpretation                | Pending clarification                                |
+| DL-002 | Carton conversion                               | Team-proposed assumption                             |
+| DL-003 | Quintal conversion                              | Team-proposed assumption                             |
+| DL-004 | Packhouse applicability                         | Client-directed assumption                           |
+| DL-005 | Export rejection recovery                       | Project requirement                                  |
+| DL-006 | Missing Local B price                           | Team-proposed assumption                             |
+| DL-007 | Primary benchmark                               | Client confirmed                                     |
+| DL-008 | Same-day fallback                               | Client confirmed                                     |
+| DL-009 | Both benchmarks missing                         | Team-proposed assumption                             |
+| DL-010 | Permitted expenses                              | Client confirmed                                     |
+| DL-011 | Unresolved transaction quarantine               | Client-directed assumption                           |
+| DL-012 | Historical limitation                           | Client confirmed                                     |
+| DL-013 | Duplicate and test records                      | Project requirement                                  |
+| DL-014 | Farmer identity protection                      | Project requirement                                  |
+| DL-015 | Ambiguous market varieties                      | Team-proposed assumption                             |
+| DL-016 | Profitability terminology                       | Team-proposed assumption                             |
+| DL-017 | Rejection encoding and gross-lot denominator    | Client instruction and client-confirmed assumption   |
+| DL-018 | Export benchmark statistic                      | Client confirmed                                     |
+| DL-019 | Design review gate                              | Project requirement                                  |
+| DL-020 | Variety cleaning                                | Client confirmed                                     |
+| DL-021 | Complete reconciliation and assumption register | Client confirmed                                     |
+| DL-022 | Direct export variance formula                  | Team-proposed assumption                             |
+| DL-023 | Provisional architecture and mappings           | Team-proposed assumption                             |
+| DL-024 | Channel-specific procurement benchmark          | Confirmed in current review                          |
+| DL-025 | Team data and development setup                 | Reported team context                                |
+| DL-026 | Missing export Raver maximum                    | Team-proposed assumption                             |
+| DL-027 | Primary bought-kg export reporting              | Client confirmation reported in Task 3 brief         |
+| DL-028 | Week 3 analytical adapter review slice          | Implementation assumption; production review pending |
 
 ## Detailed decisions
 
@@ -267,7 +267,6 @@ The supplied Week 1 brief and paraphrased client clarifications are evidence for
 - **Acceptance:** T-022 and T-023.
 - **Outstanding dependency:** Verify original BRD and formula under DL-022.
 
-
 ### DL-019 — Design review gate
 
 - **Status:** Project requirement.
@@ -331,7 +330,7 @@ Hasibur coordinates clarification through the agreed team and client review proc
 
 - **Status:** Team-proposed assumption.
 - **Context and source:** Client design revision recorded in the review brief, 18 December 2026, 1:28 AM; overall approval withheld.
-- **Treatment:** The proposed modules, table grains, allocations, same-day variety matching,  rounding convention, reporting layouts, tooling and deployment choices are design proposals pending team/client review.
+- **Treatment:** The proposed modules, table grains, allocations, same-day variety matching, rounding convention, reporting layouts, tooling and deployment choices are design proposals pending team/client review.
 - **Rationale:** Document design assumptions without implying verified source schemas or assigned implementation ownership.
 - **Dates:** initial client evidence 18 December 2026, 1:28 AM; proposal recorded 18 December 2026.
 - **Implementation impact:** DESIGN_DOCUMENT sections 11–29 and BUSINESS_RULES conventions; retain private raw values and verify keys before joins.
@@ -340,13 +339,13 @@ Hasibur coordinates clarification through the agreed team and client review proc
 
 ## Change history
 
-| Version | Date | Change | Approval |
-|---|---|---|---|
-| 1.0 Draft | 18 December 2026 | Populated previously empty document with initial document preparation; recorded evidence and conflicts | Pending team, mentor and client review |
+| Version   | Date             | Change                                                                                                                               | Approval                                   |
+| --------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| 1.0 Draft | 18 December 2026 | Populated previously empty document with initial document preparation; recorded evidence and conflicts                               | Pending team, mentor and client review     |
 | 1.1 Draft | 18 December 2026 | Applied client review at 1:28 AM; previous DL-018 Jalgaon export fallback is superseded and prohibited; rejection encoding confirmed | Pending client approval; approval withheld |
-| 1.2 Draft | 18 December 2026 | Preserved recovered local content; documented superseded interpretations and publication diagnosis | Pending client approval |
-| 1.3 Draft | 18 December 2026 | Applied current review: sourced rate thresholds, channel benchmarks and team context | Pending client approval |
-| 1.4 Draft | 18 December 2026 | Applied 3:27 PM client clarification; denominator confirmed and original-rate sequence explicit | Pending client approval |
+| 1.2 Draft | 18 December 2026 | Preserved recovered local content; documented superseded interpretations and publication diagnosis                                   | Pending client approval                    |
+| 1.3 Draft | 18 December 2026 | Applied current review: sourced rate thresholds, channel benchmarks and team context                                                 | Pending client approval                    |
+| 1.4 Draft | 18 December 2026 | Applied 3:27 PM client clarification; denominator confirmed and original-rate sequence explicit                                      | Pending client approval                    |
 
 ## Superseded interpretations
 
@@ -429,3 +428,57 @@ Revision 1.2 preserves the populated local documentation from commits 64e393b an
   inspection, genuine market provenance, original-BRD thresholds, Python 3.13.2
   verification and design/first-slice approval remain required. No real-data or
   full Task 3 acceptance and no new AGM scope approval are implied.
+
+### DL-029 — Public Market Data Availability and Coverage
+
+- **Status:** Outstanding verification item; public-data limitations documented.
+- **Date:** 1 January 2027.
+- **Context:** The team investigated AGMARKNET, data.gov.in, e-NAM, MSAMB and CEDA to obtain daily Banana prices and arrivals for APMC Raver and Jalgaon APMC for 1 December 2025 to 30 November 2026.
+
+- **Investigation findings:**
+  1. AGMARKNET: Banana was unavailable in the tested commodity dropdown.
+  2. data.gov.in: A CSV containing 299 Banana price records for Maharashtra, Jalgaon district was downloaded and inspected.
+  3. e-NAM: Interactive dropdowns were not functioning during the investigation.
+  4. MSAMB: APMC Raver was not found in the available APMC list.
+  5. CEDA: Banana returned no results for Maharashtra under the tested filters.
+
+- **Verified data.gov.in findings:**
+  - 299 records across four market labels.
+  - 216 distinct calendar dates.
+  - 20 records labelled `Jalgaon APMC`, covering 1 December 2025 to 13 January 2026.
+  - No records labelled `APMC Raver`.
+  - 279 records under three unverified Yawal market-name variants.
+  - No arrival quantity field.
+  - Zero invalid dates, zero records outside the required period and zero duplicate market-date combinations.
+
+- **Market identity limitation:** The three Yawal labels (`APMC Yawal`, `APMC  Yawal` and `Yawal APMC`) have not been verified as equivalent to one another or to either required market. They must not be mapped to Raver or Jalgaon without supporting evidence.
+
+- **Client clarification:** On 30 December 2026, Prashant Mahajan confirmed that no additional historical daily arrival records for APMC Raver are available beyond those already supplied to the team. The team was instructed to work with available data, apply the established Jalgaon fallback when Raver has no data, and document remaining gaps with affected dates for Board visibility.
+
+- **Decision and handling:**
+  1. Preserve the downloaded public dataset without manual modification.
+  2. Do not use unverified Yawal observations as Raver or Jalgaon benchmarks.
+  3. Apply the existing DL-008 procurement fallback only when Raver has no data for the relevant day. If Raver data exists but is invalid or incomparable, do not automatically substitute Jalgaon.
+  4. Keep price-data availability separate from arrival-data availability.
+  5. Do not fabricate, interpolate or silently substitute missing prices or arrival quantities.
+  6. Retain source provenance and fallback indicators for observations used in analysis.
+  7. Make unresolved coverage limitations visible in data-quality documentation and Board-facing outputs.
+
+- **Coverage interpretation:** The generated coverage report compares observations against calendar dates in the required period. Missing calendar dates are not confirmed missing trading days because market operating and reporting days have not been independently established.
+
+- **Impact:** The investigated public dataset cannot independently satisfy the complete daily price and arrival requirement for APMC Raver and Jalgaon APMC. Raver observations and arrival quantities are unavailable in this dataset, and Jalgaon-labelled observations are limited to 20 dates.
+
+- **Supporting evidence:**
+  - `docs/MARKET_DATA_SOURCE_NOTE.md`
+  - `reports/public_market_data_findings.md`
+  - `reports/market_coverage_summary.csv`
+  - `reports/market_missing_dates.csv`
+
+- **Outstanding verification items:**
+  1. Verify the identities of the three Yawal market labels.
+  2. Reconcile public market observations with the client-provided dataset.
+  3. Identify actual dates requiring Jalgaon fallback using the approved market data.
+  4. Identify dates where neither required market has usable comparable price observations.
+  5. Document arrival-data gaps separately from price-data gaps.
+
+- **Related decisions:** DL-007, DL-008, DL-009, DL-012, DL-015, DL-018, DL-024, DL-026 and DL-028.
